@@ -38,7 +38,7 @@ a{color:inherit;text-decoration:none}
 .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
 .mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .it{font-family:var(--latin);font-style:italic;font-weight:400}
-.kh{font-family:var(--kserif);font-weight:300;letter-spacing:-.02em;line-height:1.5}
+.kh{font-family:"MaruBuriLight","MaruBuri",serif;font-weight:400;letter-spacing:-.02em;line-height:1.5}
 
 /* header */
 header{position:fixed;inset:0 0 auto;z-index:30;transition:background .5s,box-shadow .5s}
@@ -52,7 +52,8 @@ header.solid{background:rgba(239,235,228,.9);backdrop-filter:blur(12px);-webkit-
 /* hero */
 .hero{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:center;padding:112px 32px 56px;max-width:1240px;margin:0 auto}
 .hero .kick{color:var(--accent-ink);transition:color 1.2s}
-.hero h1{margin:22px 0 14px;font-size:clamp(34px,4.1vw,56px)}
+.hero h1{margin:22px 0 14px;font-size:clamp(30px,3.5vw,50px);line-height:1.42}
+.hero h1 span{display:block;white-space:nowrap}
 .hero .en{font-size:clamp(20px,1.9vw,26px);color:var(--soft)}
 .scenes{list-style:none;margin-top:44px;border-top:1px solid var(--line)}
 .scenes li{border-bottom:1px solid var(--line)}
@@ -144,6 +145,7 @@ box-shadow:0 22px 40px -18px rgba(31,29,26,.35),inset 0 -8px 16px rgba(0,0,0,.12
 .closing .it{font-size:24px;color:var(--soft)}
 .soon{display:inline-flex;align-items:center;gap:12px;margin-top:44px;padding:14px 26px;border:1px solid var(--ink);border-radius:999px}
 .soon i{width:7px;height:7px;border-radius:50%;background:var(--accent-ink);animation:blink 2.4s ease-in-out infinite}
+.soon .ks{font-size:14px;letter-spacing:.02em}
 @keyframes blink{50%{opacity:.25}}
 
 footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--soft)}
@@ -188,7 +190,7 @@ footer a{border-bottom:1px solid var(--line)}
  <div class="hero" id="hero">
   <div>
    <span class="mono kick">Paysage — Collection Nº 1</span>
-   <h1 class="kh">뉴질랜드의 한 장면을,<br>손바닥 위에.</h1>
+   <h1 class="kh"><span>뉴질랜드의 한 장면을,</span><span>손바닥 위에.</span></h1>
    <p class="en it">A piece of New Zealand, held in your hand.</p>
    <ol class="scenes" id="scenes" aria-label="풍경 선택">
     <li><button type="button" data-i="0" aria-pressed="true"><span class="n">P·01</span><span class="t">Pasture Dawn</span><span class="k">새벽 초원</span><span class="bar"></span></button></li>
@@ -309,7 +311,7 @@ footer a{border-bottom:1px solid var(--line)}
  <div class="closing wrap">
   <h2 class="kh rv">당신의 하루에,<br>한 장면의 뉴질랜드를</h2>
   <p class="it rv">Pure essence, timeless landscapes.</p>
-  <span class="soon mono rv"><i></i>Narié · 출시 준비 중</span>
+  <span class="soon rv"><i></i><span class="mono">Narié</span><span class="ks">출시 준비 중</span></span>
  </div>
 </main>
 
