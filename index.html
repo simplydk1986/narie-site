@@ -178,7 +178,7 @@ footer a{border-bottom:1px solid var(--line)}
 @media (max-width:540px){.notes{grid-template-columns:1fr}.tins{grid-template-columns:1fr 1fr;gap:28px 16px}.tin-card h3{font-size:22px}.scenes .t{font-size:22px}}
 
 /* making — 3D: ingredients fall into the tin */
-.make{height:520vh;position:relative;background:linear-gradient(180deg,var(--bone),#e9e3d8 25%,#e9e3d8 75%,var(--bone))}
+.make{height:900vh;position:relative;background:linear-gradient(180deg,var(--bone),#e9e3d8 25%,#e9e3d8 75%,var(--bone))}
 .make .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .make canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 .mk-panel{position:absolute;left:max(32px,calc((100vw - 1240px)/2 + 32px));top:50%;transform:translateY(-50%);width:min(380px,34vw);z-index:2}
@@ -514,15 +514,18 @@ footer a{border-bottom:1px solid var(--line)}
   var mV=new T.MeshStandardMaterial({vertexColors:true,roughness:.62,metalness:0,side:T.DoubleSide});
   var Phys=T.MeshPhysicalMaterial||T.MeshStandardMaterial;
   var mBees=new Phys({color:L('#e0ad3f'),roughness:.38,metalness:0,clearcoat:.35}),mPlant=new Phys({color:L('#efe7d4'),roughness:.42,metalness:0,clearcoat:.3});
-  var mOil=new Phys({color:L('#b9781c'),roughness:.02,metalness:0,clearcoat:1,transparent:true,opacity:.62,envMapIntensity:2.2});
+  var mOil=new Phys({color:L('#d29a12'),roughness:.05,metalness:0,clearcoat:1,transparent:true,opacity:.82,envMapIntensity:1.1});
   var mHoney=new Phys({color:L('#b8741a'),roughness:.04,metalness:0,clearcoat:1,transparent:true,opacity:.88,envMapIntensity:1.5});
   var pellet=new T.SphereGeometry(.058,18,10);pellet.scale(1,.42,1);var dropGeo=dropG(.055);
   var items=[],scentItems=[];
   /* kind: 'flat' lies down when it lands, 'drop' stays upright */
   function add(list,a,b,out){var n=list.length;list.forEach(function(d,i){var m=new T.Mesh(d.g,d.m),ang=rnd()*Math.PI*2,rr=Math.sqrt(rnd())*.72,sa=rnd()*Math.PI*2,sr=1.4+rnd()*2.2,t0=a+(i/n)*(b-a-.06);
-   var it={m:m,kind:d.k||'flat',t0:t0,t1:t0+.06+rnd()*.02,sx:Math.cos(sa)*sr,sz:Math.sin(sa)*sr*.6,sy:4.2+rnd()*2.2,ex:Math.cos(ang)*rr,ez:Math.sin(ang)*rr,ey:.04+rnd()*.12,rx:rnd()*6,ry:rnd()*6,rz:rnd()*6,sp:1+rnd()*2,sc:(d.s||1)*(.8+rnd()*.4)};m.visible=false;spin.add(m);items.push(it);if(out)out.push(it)})}
-  var base1=[];for(var i=0;i<30;i++)base1.push({g:pellet,m:i%3?mBees:mPlant});add(base1,.14,.34);
-  var base2=[];for(i=0;i<16;i++)base2.push({g:dropGeo,m:mOil,k:'drop',s:1.35});add(base2,.34,.54);
+   var it={m:m,kind:d.k||'flat',t0:t0,t1:t0+.06+rnd()*.02,sx:Math.cos(sa)*sr,sz:Math.sin(sa)*sr*.6,sy:4.2+rnd()*2.2,ex:Math.cos(ang)*rr,ez:Math.sin(ang)*rr,ey:d.h?.04+(1-rr/.72)*d.h+rnd()*.04:.04+rnd()*.12,rx:rnd()*6,ry:rnd()*6,rz:rnd()*6,sp:1+rnd()*2,sc:(d.s||1)*(.8+rnd()*.4)};m.visible=false;spin.add(m);items.push(it);if(out)out.push(it)})}
+  var base1=[];for(var i=0;i<64;i++)base1.push({g:pellet,m:i%3?mBees:mPlant,s:.75+(i%5)*.13,h:.17});add(base1,.12,.36);
+  var base2=[];for(i=0;i<28;i++)base2.push({g:dropGeo,m:mOil,k:'drop',s:1.2+(i%4)*.12});add(base2,.36,.54);
+  /* oil: a thin pouring stream and a glossy layer rising in the tin */
+  var stream=new T.Mesh(new T.CylinderGeometry(.04,.03,1,18,1,true),new Phys({color:L('#d29a12'),roughness:.05,clearcoat:1,transparent:true,opacity:.82,envMapIntensity:1.1}));stream.visible=false;spin.add(stream);
+  var pool=new T.Mesh(new T.CylinderGeometry(.93,.93,1,72),new Phys({color:L('#c98d10'),roughness:.04,clearcoat:1,transparent:true,opacity:.7,envMapIntensity:1.1}));pool.visible=false;spin.add(pool);
   var REC={
    hay:function(){var L1=[];for(var i=0;i<16;i++)L1.push({g:hay(),m:mV,s:1.35});for(i=0;i<8;i++)L1.push({g:curl(.03+rnd()*.015,1.4,'#d6b483'),m:mV,s:1.6});return L1},
    herb:function(){var L1=[];for(var i=0;i<12;i++)L1.push({g:sprig(.075,['#4f6b4a','#5f7d60','#6b8a66']),m:mV,s:1.5});for(i=0;i<8;i++)L1.push({g:sprig(.06,['#8a9a86','#9aab95']),m:mV,s:1.4});for(i=0;i<6;i++)L1.push({g:lump(.035,1,.7),m:new T.MeshStandardMaterial({color:L(['#9aa3a6','#b5bbbd','#7f888b'][i%3]),roughness:.8,flatShading:true})});return L1},
@@ -544,9 +547,11 @@ footer a{border-bottom:1px solid var(--line)}
    var t=now/1000,close=sm(.84,1,p);
    cam.position.set(0,3.0-.7*close,6.4+.8*close);cam.lookAt(0,.25+.1*close-(narrow?close*.9:0),0);
    if(!drag){dragA+=vel;vel*=.94}
-   root.position.x=narrow?0:.32*(1-close);spin.rotation.y=(RM?0:t*.12)+p*2.2+dragA;tilt.rotation.x=.08+close*.32;
+   var ent=sm(.005,.1,p),e=1-Math.pow(1-ent,3);root.position.set((narrow?0:.32*(1-close))+(1-e)*(narrow?1.6:3.2),(1-e)*5.5,0);tilt.rotation.z=(1-e)*-.7;shadow.position.y=-.02-root.position.y;shadow.material.opacity=e;spin.rotation.y=(RM?0:t*.12)+p*2.2+dragA;tilt.rotation.x=.08+close*.32;
    var wl=.02+.33*sm(.7,.84,p);waxM.color.copy(waxFrom.clone().lerp(L(SC[scent].wax),sm(.72,.86,p)));
    wax.scale.y=Math.max(.001,wl-.02);wax.position.y=.02+(wl-.02)/2;wax.visible=wl>.03;
+   var ol=.02+.08*sm(.38,.56,p);pool.scale.y=ol-.015;pool.position.y=.015+(ol-.015)/2;pool.visible=p>.38&&wl<ol+.02;
+   var sr=sm(.35,.39,p)*(1-sm(.5,.55,p));stream.visible=sr>.01;if(stream.visible){var top=5.5;stream.scale.set(sr,top-ol,sr);stream.position.set(.15+Math.sin(t*1.3)*.03,ol+(top-ol)/2,-.1);stream.rotation.y=-spin.rotation.y}
    var lp=sm(.84,.93,p);lid.position.set(0,.3+(1-lp)*5.2,0);lid.rotation.set((1-lp)*.6,spin.rotation.y,(1-lp)*.3);lid.visible=p>.8;
    items.forEach(function(it){var l=clamp((p-it.t0)/(it.t1-it.t0));if(l<=0){it.m.visible=false;return}
     var fall=Math.pow(l,1.5),hz=1-Math.pow(1-l,2),sway=(1-l)*Math.sin(t*it.sp+it.rx)*.25;
@@ -562,7 +567,8 @@ footer a{border-bottom:1px solid var(--line)}
   var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
   s.onload=function(){try{frame=init()}catch(e){frame=null}if(!frame)fail()};s.onerror=fail;document.head.appendChild(s)}
  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting)start()},{rootMargin:'600px 0px'});io.observe(make);
- function loop(now){P=progress();ui(P);var r=make.getBoundingClientRect();if(frame&&r.top<innerHeight&&r.bottom>0)frame(now,P);requestAnimationFrame(loop)}
+ var Pd=0,lastT=0;
+ function loop(now){var dt=Math.min(.1,(now-(lastT||now))/1000);lastT=now;P=progress();Pd+=(P-Pd)*Math.min(1,dt*2.5);if(Math.abs(P-Pd)<.0005)Pd=P;ui(Pd);var r=make.getBoundingClientRect();if(frame&&r.top<innerHeight&&r.bottom>0)frame(now,Pd);requestAnimationFrame(loop)}
  ui(0);requestAnimationFrame(loop);
 })();
 </script>
