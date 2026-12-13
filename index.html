@@ -72,9 +72,14 @@ header.solid{background:rgba(239,235,228,.9);backdrop-filter:blur(12px);-webkit-
 
 .window{position:relative;aspect-ratio:4/5;max-height:78vh;justify-self:end;width:100%;max-width:560px}
 .arch{position:absolute;inset:0;border-radius:999px 999px 6px 6px;overflow:hidden;background:var(--accent);transition:background 1.2s}
-.arch video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s ease;filter:saturate(.72) contrast(.95) brightness(.95) sepia(.12)}
-.arch video.on{opacity:1;animation:drift 12s ease-out forwards}
-@keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
+.arch video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:0;transition:opacity 2.6s cubic-bezier(.45,0,.25,1);filter:saturate(.72) contrast(.95) brightness(.95) sepia(.12);will-change:opacity,transform}
+.arch video.on{opacity:1}
+.arch video.top{z-index:1}
+/* 끊김 없는 느린 카메라 이동: 일정한 속도로 계속 움직여 멈추는 순간이 없도록 */
+.arch video.on.kb-a{animation:kbA var(--kb,16s) linear forwards}
+.arch video.on.kb-b{animation:kbB var(--kb,16s) linear forwards}
+@keyframes kbA{from{transform:scale(1.12) translate3d(-2%,1%,0)}to{transform:scale(1.03) translate3d(1.5%,-.5%,0)}}
+@keyframes kbB{from{transform:scale(1.03) translate3d(1.5%,0,0)}to{transform:scale(1.12) translate3d(-1.5%,-1%,0)}}
 .arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(20,18,15,.35));pointer-events:none}
 .frame{position:absolute;inset:-14px;border:1px solid var(--line);border-radius:999px 999px 10px 10px;pointer-events:none}
 .mood{position:absolute;left:28px;bottom:24px;z-index:2;color:#f7f4ef}
@@ -204,7 +209,7 @@ footer a{border-bottom:1px solid var(--line)}
    <div class="frame"></div>
    <div class="arch" id="arch">
     <video muted playsinline loop preload="none" data-mood="Morning mist" data-hd="https://videos.pexels.com/video-files/32332404/13791847_1920_1080_60fps.mp4" data-sd="https://videos.pexels.com/video-files/32332404/13791846_1280_720_60fps.mp4"></video>
-    <video muted playsinline loop preload="none" data-mood="Alpine wind" data-hd="https://videos.pexels.com/video-files/29443420/12674857_1920_1080_30fps.mp4" data-sd="https://videos.pexels.com/video-files/29443420/12674856_1280_720_30fps.mp4"></video>
+    <video muted playsinline loop preload="none" data-mood="Alpine wind" data-hd="https://videos.pexels.com/video-files/4763824/4763824-hd_1920_1080_24fps.mp4" data-sd="https://videos.pexels.com/video-files/4763824/4763824-hd_1280_720_24fps.mp4"></video>
     <video muted playsinline loop preload="none" data-mood="Lakeside drift" data-hd="https://videos.pexels.com/video-files/39121567/16647272_1920_1080_30fps.mp4" data-sd="https://videos.pexels.com/video-files/39121567/16647271_1280_720_30fps.mp4"></video>
     <video muted playsinline loop preload="none" data-mood="Golden hour" data-hd="https://videos.pexels.com/video-files/30178058/12940830_1920_1080_30fps.mp4" data-sd="https://videos.pexels.com/video-files/30178058/12940829_1280_720_30fps.mp4"></video>
     <p class="mood"><span class="mono" id="moodNo">Scene 01</span><span class="it" id="moodTx">Morning mist</span></p>
@@ -330,20 +335,33 @@ footer a{border-bottom:1px solid var(--line)}
  function onScroll(){hd.classList.toggle('solid',window.scrollY>40)}
  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 
- var HOLD=8000,big=window.matchMedia('(min-width:900px)').matches,
+ var HOLD=10000,FADE=2600,big=window.matchMedia('(min-width:900px)').matches,
      vids=[].slice.call(document.querySelectorAll('#arch video')),
      btns=[].slice.call(document.querySelectorAll('#scenes button')),
      moodNo=document.getElementById('moodNo'),moodTx=document.getElementById('moodTx'),
-     cur=-1,timer=null,auto=true,failed=false;
+     cur=-1,timer=null,auto=true,failed=false,flip=false;
  document.documentElement.style.setProperty('--hold',HOLD/1000+'s');
+ document.documentElement.style.setProperty('--kb',(HOLD+FADE*2)/1000+'s');
  function src(v){if(!v.getAttribute('src')){v.src=big?v.dataset.hd:v.dataset.sd;v.preload='auto';v.load()}}
+ /* 새 영상이 실제로 재생되기 시작한 뒤에만 페이드: 빈 화면·멈춘 첫 프레임 방지 */
+ function whenPlaying(v,cb){var done=false;function go(){if(done)return;done=true;v.removeEventListener('playing',go);clearTimeout(t);cb()}
+  var t=setTimeout(go,3000);if(!v.paused&&v.readyState>=3){go()}else{v.addEventListener('playing',go)}}
  function show(i){
   if(i===cur)return;var prev=vids[cur],v=vids[i];cur=i;
   document.body.dataset.scene=i+1;
   btns.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});
   moodNo.textContent='Scene 0'+(i+1);moodTx.textContent=v.dataset.mood;
-  if(!failed){src(v);try{v.currentTime=0}catch(e){}var p=v.play();if(p&&p.catch)p.catch(function(){});
-   v.classList.add('on');if(prev){setTimeout(function(){if(vids[cur]!==prev){prev.classList.remove('on');prev.pause()}},1800)}
+  if(!failed){
+   src(v);v.classList.remove('on','top','kb-a','kb-b');
+   try{v.currentTime=0}catch(e){}
+   var p=v.play();if(p&&p.catch)p.catch(function(){});
+   whenPlaying(v,function(){
+    if(vids[cur]!==v)return;
+    vids.forEach(function(o){o.classList.remove('top')});
+    flip=!flip;void v.offsetWidth;
+    v.classList.add('top',flip?'kb-a':'kb-b','on');      /* 새 영상이 위에서 서서히 나타남 */
+    if(prev){setTimeout(function(){if(vids[cur]!==prev){prev.classList.remove('on','kb-a','kb-b');prev.pause()}},FADE+200)}
+   });
    src(vids[(i+1)%vids.length]);}
   clearTimeout(timer);if(auto)timer=setTimeout(function(){show((cur+1)%vids.length)},HOLD);
  }
