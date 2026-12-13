@@ -176,6 +176,45 @@ footer a{border-bottom:1px solid var(--line)}
  .steps{grid-template-columns:1fr;gap:40px}
 }
 @media (max-width:540px){.notes{grid-template-columns:1fr}.tins{grid-template-columns:1fr 1fr;gap:28px 16px}.tin-card h3{font-size:22px}.scenes .t{font-size:22px}}
+
+/* making — 3D: ingredients fall into the tin */
+.make{height:520vh;position:relative;background:linear-gradient(180deg,var(--bone),#e9e3d8 25%,#e9e3d8 75%,var(--bone))}
+.make .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.make canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.mk-panel{position:absolute;left:max(32px,calc((100vw - 1240px)/2 + 32px));top:50%;transform:translateY(-50%);width:min(380px,34vw);z-index:2}
+.mk-panel h2{margin-bottom:6px}
+.mk-panel>p{margin:0 0 22px;color:var(--soft);font-size:15px}
+.mk-steps{list-style:none;border-top:1px solid var(--line)}
+.mk-steps li{display:grid;grid-template-columns:40px 1fr;gap:4px;padding:11px 0;border-bottom:1px solid var(--line);color:#8a847b;transition:color .5s}
+.mk-steps b{font-family:var(--latin);font-style:italic;font-weight:400;font-size:21px;line-height:1.3}
+.mk-steps span{font-size:15px;line-height:1.55}
+.mk-steps small{display:block;font-size:13px;color:var(--soft);max-height:0;overflow:hidden;transition:max-height .6s}
+.mk-steps li.on{color:var(--ink)}.mk-steps li.on b{color:var(--accent-ink)}.mk-steps li.on small{max-height:80px}
+.mk-pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.mk-pick button{all:unset;box-sizing:border-box;cursor:pointer;font:500 12px var(--mono);letter-spacing:.08em;padding:10px 14px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--soft)}
+.mk-pick button[aria-pressed="true"]{border-color:var(--accent-ink);color:var(--ink)}
+.mk-pick button:focus-visible{outline:1px solid var(--accent-ink);outline-offset:2px}
+.mk-meter{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(300px,60vw);height:1px;background:var(--line);z-index:2}
+.mk-meter i{display:block;height:100%;width:0;background:var(--accent-ink)}
+.mk-card{position:absolute;right:max(32px,calc((100vw - 1240px)/2 + 32px));top:50%;width:min(320px,30vw);z-index:2;background:var(--paper);border-radius:6px;padding:26px 26px 22px;box-shadow:0 24px 60px -30px rgba(31,29,26,.45);opacity:0;transform:translate(16px,-50%);transition:opacity .6s,transform .6s;pointer-events:none}
+.mk-card.on{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.mk-card h3{font-family:var(--latin);font-weight:400;font-size:28px;line-height:1.15;margin:10px 0 2px}
+.mk-card .ko{font-size:14px;color:var(--soft)}
+.mk-card .nt{margin:14px 0 16px;padding:12px 0;border-block:1px dashed var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--soft)}
+.mk-card .soon2{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border:1px solid var(--ink);border-radius:999px;font-size:14px}
+.mk-card .soon2 i{width:7px;height:7px;border-radius:50%;background:var(--accent-ink);animation:blink 2.4s ease-in-out infinite}
+.mk-card .tiny{margin-top:10px;font-size:12px;color:var(--soft);text-align:center}
+.make.nogl{height:auto}.make.nogl .sticky{position:relative;height:auto;padding:96px 0}.make.nogl canvas,.make.nogl .mk-meter{display:none}.make.nogl .mk-panel{position:relative;transform:none;top:0;width:auto;max-width:520px;margin:0 32px}.make.nogl .mk-steps small{max-height:80px}.make.nogl .mk-card{display:none}
+@media (max-width:860px){
+ .mk-panel{left:18px;right:18px;top:84px;transform:none;width:auto;background:rgba(239,235,228,.92);padding:12px 14px;border-radius:6px}
+ .mk-panel h2,.mk-panel>p,.mk-panel .label{display:none}
+ .mk-steps{border:0}.mk-steps li{display:none;border:0;padding:0}.mk-steps li.on{display:grid}
+ .mk-pick{margin-top:10px}.mk-pick button{padding:8px 11px;font-size:11px}
+ .mk-card{left:18px;right:18px;width:auto;top:auto;bottom:22px;transform:translateY(16px);padding:18px}
+ .mk-card.on{transform:none}
+ .mk-card .nt{margin:10px 0;padding:8px 0}
+ .mk-meter{bottom:8px}
+}
 </style>
 </head>
 <body data-scene="1">
@@ -225,6 +264,37 @@ footer a{border-bottom:1px solid var(--line)}
   <span><i>P·01</i> Hay · White Musk · Soft Wood</span><span><i>P·02</i> Cool Herbs · Cedarwood · Mineral</span><span><i>P·03</i> Fern · Green Leaf · Moss</span><span><i>P·04</i> Mānuka Honey · Wildflower · Citrus</span>
   <span><i>P·01</i> Hay · White Musk · Soft Wood</span><span><i>P·02</i> Cool Herbs · Cedarwood · Mineral</span><span><i>P·03</i> Fern · Green Leaf · Moss</span><span><i>P·04</i> Mānuka Honey · Wildflower · Citrus</span>
  </div></div>
+
+ <div class="make" id="make">
+  <div class="sticky">
+   <canvas id="mkgl" role="img" aria-label="재료가 하늘에서 내려와 금속 틴에 담기고, 녹아 채워진 뒤 뚜껑이 닫히는 장면"></canvas>
+   <div class="mk-panel">
+    <span class="mono label">Made of New Zealand</span>
+    <h2 class="kh">재료에서 틴까지</h2>
+    <p>스크롤할수록 재료가 하나씩 내려와, 한 틴의 고체 향이 됩니다.</p>
+    <ol class="mk-steps" id="mkSteps">
+     <li><b>·</b><span>빈 틴<small>다 쓰면 다시 채우는 금속 틴</small></span></li>
+     <li><b>i</b><span>왁스<small>체온에 천천히 녹는 고체 향의 베이스</small></span></li>
+     <li><b>ii</b><span>오일<small>알코올 없이, 피부 가까이 머물도록</small></span></li>
+     <li><b>iii</b><span id="mkScent">향 · Hay · White Musk · Soft Wood<small id="mkScentK">P·01 Pasture Dawn — 새벽 초원</small></span></li>
+     <li><b>iv</b><span>녹여 채우기<small>재료가 하나로 녹아 틴을 채웁니다</small></span></li>
+     <li><b>v</b><span>닫기<small>뚜껑이 내려와 닫히면, 한 장면의 뉴질랜드</small></span></li>
+    </ol>
+    <div class="mk-pick" id="mkPick" aria-label="향 고르기">
+     <button type="button" id="mk1" data-i="0" aria-pressed="true">P·01</button><button type="button" id="mk2" data-i="1" aria-pressed="false">P·02</button><button type="button" id="mk3" data-i="2" aria-pressed="false">P·03</button><button type="button" id="mk4" data-i="3" aria-pressed="false">P·04</button>
+    </div>
+   </div>
+   <div class="mk-card" id="mkCard" aria-live="polite">
+    <span class="mono" id="mkNo" style="color:var(--accent-ink)">P·01 · Paysage</span>
+    <h3 id="mkName">Pasture Dawn</h3>
+    <p class="ko" id="mkKo">새벽 초원 · 고체 향수</p>
+    <p class="nt" id="mkNotes">Hay · White Musk · Soft Wood</p>
+    <span class="soon2"><i></i>출시 준비 중</span>
+    <p class="tiny">틴을 끌어서 돌려 보세요</p>
+   </div>
+   <div class="mk-meter" aria-hidden="true"><i id="mkMeter"></i></div>
+  </div>
+ </div>
 
  <section id="notes">
   <div class="wrap">
@@ -371,6 +441,108 @@ footer a{border-bottom:1px solid var(--line)}
 
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+})();
+</script>
+<script>
+/* making — 3D section (loads three.js only when the section comes near) */
+(function(){
+ var make=document.getElementById('make');if(!make)return;
+ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var SC=[
+  {name:'Pasture Dawn',ko:'새벽 초원',notes:'Hay · White Musk · Soft Wood',tin:'#cbb68e',wax:'#eadcbf',item:'hay',ic:['#d9bf7a','#c9a95f','#efe3c6']},
+  {name:'Southern Alps',ko:'설산의 바람',notes:'Cool Herbs · Cedarwood · Mineral',tin:'#aab6ba',wax:'#e1e7e5',item:'herb',ic:['#7f9a7a','#5f7d60','#a58a68']},
+  {name:'Lake Wakatipu',ko:'호수와 숲',notes:'Fern · Green Leaf · Moss',tin:'#95ab9b',wax:'#d9e4d8',item:'fern',ic:['#5e7f55','#47683f','#7d9a6a']},
+  {name:'Wildflower',ko:'들꽃 언덕',notes:'Mānuka Honey · Wildflower · Citrus',tin:'#d0a67f',wax:'#f0d6b9',item:'petal',ic:['#e9c9d8','#f3e0b5','#d9a441']}];
+ var $=function(id){return document.getElementById(id)};
+ var steps=[].slice.call(document.querySelectorAll('#mkSteps li')),pk=[].slice.call(document.querySelectorAll('#mkPick button'));
+ var clamp=function(x,a,b){a=a||0;b=b===undefined?1:b;return Math.min(b,Math.max(a,x))},sm=function(a,b,x){var t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+ var scent=0,onScent=null,P=0,WIN=[0,.14,.34,.54,.7,.84,1.01];
+ function setScent(i){scent=i;pk.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});var s=SC[i];
+  $('mkScent').firstChild.nodeValue='향 · '+s.notes;$('mkScentK').textContent='P·0'+(i+1)+' '+s.name+' — '+s.ko;
+  $('mkNo').textContent='P·0'+(i+1)+' · Paysage';$('mkName').textContent=s.name;$('mkKo').textContent=s.ko+' · 고체 향수';$('mkNotes').textContent=s.notes;onScent&&onScent(i)}
+ pk.forEach(function(b){b.addEventListener('click',function(){setScent(+b.dataset.i)})});
+ [].slice.call(document.querySelectorAll('#scenes button')).forEach(function(b){b.addEventListener('click',function(){setScent(+b.dataset.i)})});
+ function progress(){var r=make.getBoundingClientRect(),span=r.height-innerHeight;return clamp(-r.top/Math.max(1,span))}
+ function ui(p){var k=-1;for(var i=0;i<6;i++)if(p>=WIN[i]&&p<WIN[i+1])k=i;steps.forEach(function(li,i){li.classList.toggle('on',i===k)});$('mkMeter').style.width=(p*100).toFixed(1)+'%';$('mkCard').classList.toggle('on',p>.93)}
+ function fail(){make.classList.add('nogl')}
+ function init(){
+  var T=window.THREE;if(!T)return fail();
+  var cv=$('mkgl'),R;try{R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return fail()}
+  R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;
+  var L=function(h){return new T.Color(h).convertSRGBToLinear()};
+  var scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,80),narrow=false;
+  var env=new T.Scene(),eg=new T.SphereGeometry(10,32,16),cols=[],top=new T.Color('#fff7ea'),bot=new T.Color('#8d8476');
+  for(var k=0;k<eg.attributes.position.count;k++){var y=eg.attributes.position.getY(k)/10,c=bot.clone().lerp(top,(y+1)/2);cols.push(c.r,c.g,c.b)}
+  eg.setAttribute('color',new T.Float32BufferAttribute(cols,3));env.add(new T.Mesh(eg,new T.MeshBasicMaterial({vertexColors:true,side:T.BackSide})));
+  var bx=new T.Mesh(new T.PlaneGeometry(8,3),new T.MeshBasicMaterial({color:0xffffff}));bx.position.set(0,6,3);bx.lookAt(0,0,0);env.add(bx);
+  scene.environment=new T.PMREMGenerator(R).fromScene(env,.03).texture;
+  scene.add(new T.HemisphereLight(0xfff6e8,0x8a8070,.45));
+  var key=new T.DirectionalLight(0xffffff,.85);key.position.set(3,6,5);scene.add(key);
+  var rim=new T.DirectionalLight(0xffc98a,1);rim.position.set(-4,2.5,-5);scene.add(rim);
+  var paint=new T.MeshStandardMaterial({color:L(SC[0].tin),metalness:.42,roughness:.42,envMapIntensity:.7,side:T.DoubleSide});
+  var inner=new T.MeshStandardMaterial({color:L('#c9c2b5'),metalness:.85,roughness:.3,side:T.DoubleSide});
+  var waxM=new T.MeshStandardMaterial({color:L('#e3c27a'),metalness:0,roughness:.5});
+  var lidCv=document.createElement('canvas');lidCv.width=lidCv.height=1024;var tex=new T.CanvasTexture(lidCv);tex.encoding=T.sRGBEncoding;tex.anisotropy=4;
+  var lidTop=new T.MeshStandardMaterial({map:tex,color:L(SC[0].tin),metalness:.4,roughness:.44,envMapIntensity:.7});
+  function drawLid(i){var c=lidCv.getContext('2d'),S=1024,m=S/2;c.fillStyle='#fff';c.fillRect(0,0,S,S);c.strokeStyle='rgba(60,52,40,.28)';c.lineWidth=6;c.beginPath();c.arc(m,m,S*.43,0,7);c.stroke();c.fillStyle='rgba(45,38,28,.78)';c.textAlign='center';c.textBaseline='middle';c.font='150px Italiana, serif';c.fillText('N a r i é',m,m-20);c.font='500 40px "Geist Mono", monospace';c.fillStyle='rgba(45,38,28,.6)';c.fillText('P·0'+(i+1),m,m+110);tex.needsUpdate=true}
+  drawLid(0);if(document.fonts)document.fonts.ready.then(function(){drawLid(scent)});
+  var V=function(a){return a.map(function(p){return new T.Vector2(p[0],p[1])})};
+  var base=new T.Mesh(new T.LatheGeometry(V([[0,0],[.95,0],[1,.04],[1,.46],[.955,.48],[.94,.44]]),96),paint);
+  var wall=new T.Mesh(new T.CylinderGeometry(.94,.94,.42,96,1,true),inner);wall.position.y=.23;
+  var floor=new T.Mesh(new T.CircleGeometry(.94,64),inner);floor.rotation.x=-Math.PI/2;floor.position.y=.02;
+  var wax=new T.Mesh(new T.CylinderGeometry(.935,.935,1,96),waxM);
+  var lid=new T.Group();lid.add(new T.Mesh(new T.LatheGeometry(V([[1.005,0],[1.03,.01],[1.03,.21],[1,.25],[.97,.255]]),96),paint));
+  var lf=new T.Mesh(new T.CircleGeometry(.975,96),lidTop);lf.rotation.x=-Math.PI/2;lf.position.y=.255;lid.add(lf);
+  var spin=new T.Group();spin.add(base,wall,floor,wax);var tilt=new T.Group();tilt.add(spin,lid);var root=new T.Group();root.add(tilt);scene.add(root);
+  var sc=document.createElement('canvas');sc.width=sc.height=256;var sx=sc.getContext('2d'),sg=sx.createRadialGradient(128,128,0,128,128,128);sg.addColorStop(0,'rgba(40,32,22,.4)');sg.addColorStop(1,'rgba(40,32,22,0)');sx.fillStyle=sg;sx.fillRect(0,0,256,256);
+  var shadow=new T.Mesh(new T.PlaneGeometry(3.6,3.6),new T.MeshBasicMaterial({map:new T.CanvasTexture(sc),transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-.02;root.add(shadow);
+  var sh=new T.Shape();sh.moveTo(0,-.5);sh.quadraticCurveTo(.32,0,0,.5);sh.quadraticCurveTo(-.32,0,0,-.5);var leaf=new T.ShapeGeometry(sh,6);
+  var G={pellet:new T.IcosahedronGeometry(.075,0),drop:new T.SphereGeometry(.085,20,14),hay:new T.CylinderGeometry(.01,.01,.34,5),herb:leaf,fern:leaf,petal:new T.CircleGeometry(.07,12)};
+  var mPellet=new T.MeshStandardMaterial({color:L('#e2b960'),roughness:.55,metalness:0,flatShading:true});
+  var mDrop=new T.MeshStandardMaterial({color:L('#d0901f'),roughness:.05,metalness:.15,transparent:true,opacity:.88,envMapIntensity:1.4});
+  var mScent=[0,1,2].map(function(){return new T.MeshStandardMaterial({roughness:.6,metalness:0,side:T.DoubleSide})});
+  var seed=7,rnd=function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+  var items=[],scentItems=[];
+  function addItems(n,kind,a,b,geo,mat,out){for(var i=0;i<n;i++){var m=new T.Mesh(geo,mat),ang=rnd()*Math.PI*2,rr=Math.sqrt(rnd())*.72,sa=rnd()*Math.PI*2,sr=1.4+rnd()*2.2,t0=a+(i/n)*(b-a-.06);
+   var it={m:m,kind:kind,t0:t0,t1:t0+.06+rnd()*.02,sx:Math.cos(sa)*sr,sz:Math.sin(sa)*sr*.6,sy:4.2+rnd()*2.2,ex:Math.cos(ang)*rr,ez:Math.sin(ang)*rr,ey:.05+rnd()*.12,rx:rnd()*6,ry:rnd()*6,sp:1+rnd()*2,sc:.8+rnd()*.5};m.visible=false;spin.add(m);items.push(it);if(out)out.push(it)}}
+  addItems(26,'pellet',.14,.34,G.pellet,mPellet);addItems(16,'drop',.34,.54,G.drop,mDrop);
+  function buildScent(i){scentItems.forEach(function(it){spin.remove(it.m);items.splice(items.indexOf(it),1)});scentItems.length=0;seed=31+i;var s=SC[i];
+   for(var k=0;k<3;k++){mScent[k].color.copy(L(s.ic[k]));addItems(10,'scent',.54,.7,G[s.item],mScent[k],scentItems)}}
+  buildScent(0);
+  var waxFrom=L('#e3c27a');
+  onScent=function(i){buildScent(i);drawLid(i);paint.color.copy(L(SC[i].tin));lidTop.color.copy(paint.color)};
+  /* drag to turn the finished tin */
+  var drag=false,lx=0,vel=0,dragA=0;
+  cv.addEventListener('pointerdown',function(e){if(P<.88)return;drag=true;lx=e.clientX;vel=0;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',function(e){if(!drag)return;var d=(e.clientX-lx)/cv.clientWidth*5;lx=e.clientX;dragA+=d;vel=d});
+  var up=function(){drag=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  function resize(){var w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();narrow=cam.aspect<1.1;root.scale.setScalar(narrow?.72:1)}
+  resize();new ResizeObserver(resize).observe(cv);
+  return function(now,p){
+   var t=now/1000,close=sm(.84,1,p);
+   cam.position.set(0,3.4-1.1*close,7.6-.2*close);cam.lookAt(0,.25+.1*close-(narrow?close*.9:0),0);
+   if(!drag){dragA+=vel;vel*=.94}
+   spin.rotation.y=(RM?0:t*.12)+p*2.2+dragA;tilt.rotation.x=.08+close*.32;
+   var wl=.02+.33*sm(.7,.84,p);waxM.color.copy(waxFrom.clone().lerp(L(SC[scent].wax),sm(.72,.86,p)));
+   wax.scale.y=Math.max(.001,wl-.02);wax.position.y=.02+(wl-.02)/2;wax.visible=wl>.03;
+   var lp=sm(.84,.93,p);lid.position.set(0,.3+(1-lp)*5.2,0);lid.rotation.set((1-lp)*.6,spin.rotation.y,(1-lp)*.3);lid.visible=p>.8;
+   var flat=SC[scent].item==='fern'||SC[scent].item==='herb',fx=.2,fy=SC[scent].item==='fern'?.55:.32;
+   items.forEach(function(it){var l=clamp((p-it.t0)/(it.t1-it.t0));if(l<=0){it.m.visible=false;return}
+    var fall=Math.pow(l,1.5),hz=1-Math.pow(1-l,2),sway=(1-l)*Math.sin(t*it.sp+it.rx)*.25;
+    it.m.position.set(it.sx+(it.ex-it.sx)*hz+sway,it.sy+(it.ey-it.sy)*fall,it.sz+(it.ez-it.sz)*hz);
+    var k=1-l;it.m.rotation.set(it.rx+t*it.sp*k,it.ry+t*it.sp*.7*k,it.kind==='scent'?it.rx:0);if(l>=1&&it.kind==='scent')it.m.rotation.x=-Math.PI/2;
+    var melt=clamp((wl-it.ey)/.06);
+    if(it.kind==='scent'&&flat)it.m.scale.set(fx*(1-melt)*it.sc,fy*(1-melt)*it.sc,1);else it.m.scale.setScalar(Math.max(.001,it.sc*(1-melt)));
+    it.m.visible=melt<1});
+   R.render(scene,cam)};
+ }
+ var frame=null,started=false;
+ function start(){if(started)return;started=true;
+  var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  s.onload=function(){try{frame=init()}catch(e){frame=null}if(!frame)fail()};s.onerror=fail;document.head.appendChild(s)}
+ var io=new IntersectionObserver(function(es){if(es[0].isIntersecting)start()},{rootMargin:'600px 0px'});io.observe(make);
+ function loop(now){P=progress();ui(P);var r=make.getBoundingClientRect();if(frame&&r.top<innerHeight&&r.bottom>0)frame(now,P);requestAnimationFrame(loop)}
+ ui(0);requestAnimationFrame(loop);
 })();
 </script>
 </body>
