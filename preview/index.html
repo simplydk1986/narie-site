@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Narié — Scents of a New Zealand landscape</title>
 <meta name="description" content="Narié는 뉴질랜드에서 마주한 풍경을 향으로 기록하는 고체 향 브랜드입니다. 첫 컬렉션 Paysage, 출시 준비 중.">
-<meta name="theme-color" content="#efebe4">
+<meta name="theme-color" content="#f4efe5">
 <link rel="preload" href="contour.svg" as="image" type="image/svg+xml">
 <link rel="canonical" href="https://narieofficial.com/">
 <meta property="og:title" content="Narié — Scents of a New Zealand landscape">
@@ -22,18 +22,19 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <style>
 :root{
- --bone:#efebe4;--paper:#f7f4ef;--ink:#1f1d1a;--soft:#6f6a62;--line:#d9d3c8;--char:#262420;
- --accent:#b9a37c;--accent-ink:#6e5c3c;
+ --bone:#f4efe5;--paper:#fbf8f2;--ink:#1d2939;--soft:#5d6876;--line:#ddd6c9;--char:#1f3149;
+ --blue:#6e8db0;--blue-soft:#c9d6e4;--coral:#e27a5e;--coral-soft:#f3c2b1;
+ --accent:#e27a5e;--accent-ink:#b9563d;
  --latin:"EB Garamond",Georgia,serif;
  --logo:"Italiana","EB Garamond",serif;
  --kserif:"MaruBuri","EB Garamond",serif;
  --sans:"Geist","Wanted Sans Variable","Wanted Sans",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
  --mono:"Geist Mono",ui-monospace,"SFMono-Regular",monospace;
 }
-body[data-scene="1"]{--accent:#b9a37c;--accent-ink:#6e5c3c}
-body[data-scene="2"]{--accent:#9aa8ae;--accent-ink:#465761}
-body[data-scene="3"]{--accent:#7f9a8c;--accent-ink:#3d5a4c}
-body[data-scene="4"]{--accent:#c89a74;--accent-ink:#7a4f31}
+body[data-scene="1"]{--accent:#e8957a;--accent-ink:#b9563d}
+body[data-scene="2"]{--accent:#8fa8c6;--accent-ink:#3d5b80}
+body[data-scene="3"]{--accent:#7d9bb9;--accent-ink:#36557a}
+body[data-scene="4"]{--accent:#e27a5e;--accent-ink:#ad4a32}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bone);color:var(--ink);font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.8;letter-spacing:-.005em;word-break:keep-all;-webkit-font-smoothing:antialiased}
@@ -45,7 +46,7 @@ a{color:inherit;text-decoration:none}
 
 /* header */
 header{position:fixed;inset:0 0 auto;z-index:30;transition:background .5s,box-shadow .5s}
-header.solid{background:rgba(239,235,228,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+header.solid{background:rgba(244,239,229,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .logo{font-family:var(--logo);font-size:27px;letter-spacing:.16em;line-height:1}
 .nav ul{display:flex;gap:34px;list-style:none}
@@ -71,16 +72,16 @@ header:not(.solid) .nav .loc{color:rgba(247,244,239,.72)}
 
 /* hero — a full film in an inset frame that folds in as you scroll */
 .stage{position:relative;height:100vh;height:100svh;min-height:560px;--k:0}
-.film{position:absolute;inset:calc(10px + var(--k)*4vw);border-radius:calc(16px + var(--k)*30px);overflow:hidden;background:var(--accent-ink);transition:background 1.2s;transform:translateZ(0)}
+.film{position:absolute;inset:calc(10px + var(--k)*4vw);border-radius:calc(16px + var(--k)*30px);overflow:hidden;background:#3d5b80;transition:background 1.2s;transform:translateZ(0)}
 .par{position:absolute;inset:-3%;transform:translate3d(calc(var(--mx,0)*-14px),calc(var(--my,0)*-10px),0) scale(1.02);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.par video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:0;transition:opacity 2.6s cubic-bezier(.45,0,.25,1);filter:saturate(.78) contrast(.96) brightness(.9) sepia(.1);will-change:opacity,transform}
+.par video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:0;transition:opacity 2.6s cubic-bezier(.45,0,.25,1);filter:saturate(.8) contrast(.97) brightness(.92) hue-rotate(-4deg);will-change:opacity,transform}
 .par video.on{opacity:1}
 .par video.top{z-index:1}
 .par video.on.kb-a{animation:kbA var(--kb,16s) linear forwards}
 .par video.on.kb-b{animation:kbB var(--kb,16s) linear forwards}
 @keyframes kbA{from{transform:scale(1.1) translate3d(-1.5%,1%,0)}to{transform:scale(1.02) translate3d(1%,-.5%,0)}}
 @keyframes kbB{from{transform:scale(1.02) translate3d(1%,0,0)}to{transform:scale(1.1) translate3d(-1%,-1%,0)}}
-.film::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(20,18,15,.38) 0,rgba(20,18,15,0) 26%,rgba(20,18,15,0) 48%,rgba(20,18,15,.55) 100%)}
+.film::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(18,28,44,.4) 0,rgba(18,28,44,0) 26%,rgba(18,28,44,0) 48%,rgba(18,28,44,.58) 100%)}
 .hud{position:absolute;inset:0;z-index:3;color:#f7f4ef;display:grid;grid-template-rows:1fr auto auto;padding:96px clamp(22px,3.4vw,52px) 0}
 .hud .kick{align-self:start;opacity:.85}
 .hud-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding-bottom:22px}
@@ -163,7 +164,7 @@ p.body{color:var(--soft);max-width:30em}
 .note dt{text-transform:uppercase}
 
 /* collection */
-.collection{background:var(--paper)}
+.collection{background:linear-gradient(180deg,var(--paper),#eef2f6)}
 .col-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:64px}
 .tins{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
 .tin-card{text-align:center}
@@ -173,6 +174,9 @@ box-shadow:0 22px 40px -18px rgba(31,29,26,.35),inset 0 -8px 16px rgba(0,0,0,.12
 .tin-card:hover .tin{transform:rotate(-14deg) translateY(-6px)}
 .tin span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--logo);font-style:normal;letter-spacing:.14em;font-size:clamp(16px,1.6vw,22px);color:rgba(31,29,26,.72)}
 .tin small{position:absolute;left:0;right:0;bottom:24%;font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:rgba(31,29,26,.55)}
+.sw{width:84%;aspect-ratio:1;margin:0 auto 28px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px var(--paper),0 0 0 7px var(--blue-soft),0 26px 44px -22px rgba(29,41,57,.45);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.sw img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04)}
+.tin-card:hover .sw{transform:rotate(-8deg) translateY(-6px)}
 .tin-card h3{font-family:var(--latin);font-weight:400;font-size:27px;line-height:1.2}
 .tin-card .ko{font-size:13px;color:var(--soft);margin:2px 0 12px}
 .tin-card .mono{color:var(--soft);font-size:10px}
@@ -184,22 +188,21 @@ box-shadow:0 22px 40px -18px rgba(31,29,26,.35),inset 0 -8px 16px rgba(0,0,0,.12
 .steps p{color:var(--soft);font-size:15px}
 
 /* maison */
-.maison{background:var(--char);color:#ece7de}
-.maison .label{color:#c9b899}
-.maison-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-.maison p.body{color:#b4ada1}
-.maison ul{list-style:none;border-top:1px solid #45413a}
-.maison li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 0;border-bottom:1px solid #45413a}
+.maison .label{color:var(--coral-soft)}
+.maison{background:var(--char);color:#eef0f2}.maison-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.maison p.body{color:#aebaca}
+.maison ul{list-style:none;border-top:1px solid #3a4d66}
+.maison li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 0;border-bottom:1px solid #3a4d66}
 .maison li strong{font-family:var(--latin);font-weight:400;font-style:italic;font-size:26px}
-.maison li span{font-size:14px;color:#a59e92}
-.later{display:inline-block;margin-top:28px;border:1px solid #5a554c;border-radius:999px;padding:6px 16px;color:#c9b899}
+.maison li span{font-size:14px;color:#9fadbf}
+.later{display:inline-block;margin-top:28px;border:1px solid #4d6482;border-radius:999px;padding:6px 16px;color:var(--coral-soft)}
 
 /* closing */
 .closing{text-align:center;padding:150px 0 130px}
 .closing h2{font-size:clamp(30px,4vw,52px);margin-bottom:14px}
 .closing .it{font-size:24px;color:var(--soft)}
-.soon{display:inline-flex;align-items:center;gap:12px;margin-top:44px;padding:14px 26px;border:1px solid var(--ink);border-radius:999px}
-.soon i{width:7px;height:7px;border-radius:50%;background:var(--accent-ink);animation:blink 2.4s ease-in-out infinite}
+.soon{display:inline-flex;align-items:center;gap:12px;margin-top:44px;padding:14px 26px;border:1px solid var(--ink);border-radius:999px;background:var(--paper)}
+.soon i{width:7px;height:7px;border-radius:50%;background:var(--coral);animation:blink 2.4s ease-in-out infinite}
 .soon .ks{font-size:14px;letter-spacing:.02em}
 @keyframes blink{50%{opacity:.25}}
 
@@ -224,41 +227,49 @@ footer a{border-bottom:1px solid var(--line)}
  .col-head{flex-direction:column;align-items:flex-start}
  .steps{grid-template-columns:1fr;gap:40px}
 }
-@media (max-width:540px){.notes{grid-template-columns:1fr}.tins{grid-template-columns:1fr 1fr;gap:28px 16px}.tin-card h3{font-size:22px}.scenes .t{font-size:22px}}
+@media (max-width:540px){.notes{grid-template-columns:1fr}.tins{grid-template-columns:1fr 1fr;gap:28px 16px}.sw{width:84%;aspect-ratio:1;margin:0 auto 28px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px var(--paper),0 0 0 7px var(--blue-soft),0 26px 44px -22px rgba(29,41,57,.45);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.sw img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04)}
+.tin-card:hover .sw{transform:rotate(-8deg) translateY(-6px)}
+.tin-card h3{font-size:22px}.scenes .t{font-size:22px}}
 
-/* making — 3D: ingredients fall into the tin */
-.make{height:900vh;position:relative;background:linear-gradient(180deg,var(--bone),#e9e3d8 25%,#e9e3d8 75%,var(--bone))}
+/* opening the tin — photoreal frames scrubbed by scroll */
+.make{height:620vh;position:relative;background:#efe8dc}
 .make .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.make canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.make canvas,.make .fin{position:absolute;inset:0;width:100%;height:100%;display:block}
+.make .fin{object-fit:cover;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.make .fin.on{opacity:1}
+.make .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#efe7dc 0,#efe7dc 28%,rgba(239,231,220,0) 42%)}
 .mk-panel{position:absolute;left:max(32px,calc((100vw - 1240px)/2 + 32px));top:50%;transform:translateY(-50%);width:min(380px,34vw);z-index:2}
 .mk-panel h2{margin-bottom:6px}
 .mk-panel>p{margin:0 0 22px;color:var(--soft);font-size:15px}
 .mk-steps{list-style:none;border-top:1px solid var(--line)}
-.mk-steps li{display:grid;grid-template-columns:40px 1fr;gap:4px;padding:11px 0;border-bottom:1px solid var(--line);color:#8a847b;transition:color .5s}
+.mk-steps li{display:grid;grid-template-columns:40px 1fr;gap:4px;padding:11px 0;border-bottom:1px solid var(--line);color:#8b94a0;transition:color .5s}
 .mk-steps b{font-family:var(--latin);font-style:italic;font-weight:400;font-size:21px;line-height:1.3}
 .mk-steps span{font-size:15px;line-height:1.55}
 .mk-steps small{display:block;font-size:13px;color:var(--soft);max-height:0;overflow:hidden;transition:max-height .6s}
-.mk-steps li.on{color:var(--ink)}.mk-steps li.on b{color:var(--accent-ink)}.mk-steps li.on small{max-height:80px}
-.mk-pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.mk-pick button{all:unset;box-sizing:border-box;cursor:pointer;font:500 12px var(--mono);letter-spacing:.08em;padding:10px 14px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--soft)}
-.mk-pick button[aria-pressed="true"]{border-color:var(--accent-ink);color:var(--ink)}
-.mk-pick button:focus-visible{outline:1px solid var(--accent-ink);outline-offset:2px}
-.mk-meter{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(300px,60vw);height:1px;background:var(--line);z-index:2}
-.mk-meter i{display:block;height:100%;width:0;background:var(--accent-ink)}
-.mk-card{position:absolute;right:max(32px,calc((100vw - 1240px)/2 + 32px));top:50%;width:min(320px,30vw);z-index:2;background:var(--paper);border-radius:6px;padding:26px 26px 22px;box-shadow:0 24px 60px -30px rgba(31,29,26,.45);opacity:0;transform:translate(16px,-50%);transition:opacity .6s,transform .6s;pointer-events:none}
+.mk-steps li.on{color:var(--ink)}.mk-steps li.on b{color:var(--coral)}.mk-steps li.on small{max-height:80px}
+.mk-meter{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(300px,60vw);height:1px;background:rgba(29,41,57,.15);z-index:2}
+.mk-meter i{display:block;height:100%;width:0;background:var(--coral)}
+.mk-load{position:absolute;right:24px;bottom:18px;z-index:2;color:var(--soft);transition:opacity .6s}
+.mk-card{position:absolute;right:max(32px,calc((100vw - 1240px)/2 + 32px));top:50%;width:min(320px,30vw);z-index:2;background:rgba(251,248,242,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:6px;padding:26px 26px 22px;box-shadow:0 24px 60px -30px rgba(29,41,57,.45);opacity:0;transform:translate(16px,-50%);transition:opacity .6s,transform .6s;pointer-events:none}
 .mk-card.on{opacity:1;transform:translate(0,-50%);pointer-events:auto}
 .mk-card h3{font-family:var(--latin);font-weight:400;font-size:28px;line-height:1.15;margin:10px 0 2px}
 .mk-card .ko{font-size:14px;color:var(--soft)}
-.mk-card .nt{margin:14px 0 16px;padding:12px 0;border-block:1px dashed var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--soft)}
-.mk-card .soon2{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border:1px solid var(--ink);border-radius:999px;font-size:14px}
-.mk-card .soon2 i{width:7px;height:7px;border-radius:50%;background:var(--accent-ink);animation:blink 2.4s ease-in-out infinite}
+.mk-card .nt{margin:14px 0 14px;padding:12px 0;border-block:1px dashed var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--soft)}
+.mk-pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.mk-pick button{all:unset;box-sizing:border-box;cursor:pointer;font:500 12px var(--mono);letter-spacing:.08em;padding:10px 13px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--soft);display:inline-flex;align-items:center;gap:7px}
+.mk-pick button i{width:9px;height:9px;border-radius:50%;background:var(--w)}
+.mk-pick button[aria-pressed="true"]{border-color:var(--blue);color:var(--ink)}
+.mk-pick button:focus-visible{outline:1px solid var(--blue);outline-offset:2px}
+.mk-card .soon2{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:999px;font-size:14px;background:var(--ink);color:#f4efe5}
+.mk-card .soon2 i{width:7px;height:7px;border-radius:50%;background:var(--coral);animation:blink 2.4s ease-in-out infinite}
 .mk-card .tiny{margin-top:10px;font-size:12px;color:var(--soft);text-align:center}
-.make.nogl{height:auto}.make.nogl .sticky{position:relative;height:auto;padding:96px 0}.make.nogl canvas,.make.nogl .mk-meter{display:none}.make.nogl .mk-panel{position:relative;transform:none;top:0;width:auto;max-width:520px;margin:0 32px}.make.nogl .mk-steps small{max-height:80px}.make.nogl .mk-card{display:none}
+.make.noimg{height:auto}.make.noimg .sticky{position:relative;height:auto;padding:96px 0}.make.noimg canvas,.make.noimg .mk-meter,.make.noimg .shade,.make.noimg .fin,.make.noimg .mk-load{display:none}.make.noimg .mk-panel{position:relative;transform:none;top:0;width:auto;max-width:520px;margin:0 32px}.make.noimg .mk-steps small{max-height:80px}.make.noimg .mk-card{position:relative;opacity:1;transform:none;right:auto;top:auto;margin:32px;pointer-events:auto}
 @media (max-width:860px){
- .mk-panel{left:18px;right:18px;top:84px;transform:none;width:auto;background:rgba(239,235,228,.92);padding:12px 14px;border-radius:6px}
+ .make .shade{background:linear-gradient(180deg,rgba(239,232,220,.9) 0,rgba(239,232,220,0) 34%)}
+ .mk-panel{left:18px;right:18px;top:78px;transform:none;width:auto;background:rgba(244,239,229,.9);padding:12px 14px;border-radius:6px}
  .mk-panel h2,.mk-panel>p,.mk-panel .label{display:none}
  .mk-steps{border:0}.mk-steps li{display:none;border:0;padding:0}.mk-steps li.on{display:grid}
- .mk-pick{margin-top:10px}.mk-pick button{padding:8px 11px;font-size:11px}
  .mk-card{left:18px;right:18px;width:auto;top:auto;bottom:22px;transform:translateY(16px);padding:18px}
  .mk-card.on{transform:none}
  .mk-card .nt{margin:10px 0;padding:8px 0}
@@ -275,7 +286,7 @@ footer a{border-bottom:1px solid var(--line)}
  <div class="wrap nav">
   <a class="logo" href="#top" aria-label="Narié 홈">Narié</a>
   <ul class="mono">
-   <li><a href="#make">Making</a></li>
+   <li><a href="#make">The Tin</a></li>
    <li><a href="#notes">Field Notes</a></li>
    <li><a href="#paysage">Paysage</a></li>
    <li><a href="#ritual">Ritual</a></li>
@@ -321,7 +332,7 @@ footer a{border-bottom:1px solid var(--line)}
  <section class="manifesto topo" aria-label="Narié 이야기">
   <div class="wrap">
    <span class="mono label rv">Made of a landscape</span>
-   <p class="mani rv">뉴질랜드의 <i class="obj" style="--c:#d8c7a3" title="P·01 Pasture Dawn"></i>새벽 초원과 <i class="obj" style="--c:#c3cbcd" title="P·02 Southern Alps"></i>설산의 바람, <i class="obj" style="--c:#aebfb2" title="P·03 Lake Wakatipu"></i>호숫가의 숲과 <i class="obj" style="--c:#dcb796" title="P·04 Wildflower"></i>들꽃 언덕을 <i class="leaf" aria-hidden="true"></i>작은 틴 하나에 <em>담았습니다</em></p>
+   <p class="mani rv">뉴질랜드의 <i class="obj" style="--c:#f0b8a4" title="P·01 Pasture Dawn"></i>새벽 초원과 <i class="obj" style="--c:#bccde1" title="P·02 Southern Alps"></i>설산의 바람, <i class="obj" style="--c:#8fa8c6" title="P·03 Lake Wakatipu"></i>호숫가의 숲과 <i class="obj" style="--c:#e8957a" title="P·04 Wildflower"></i>들꽃 언덕을 <i class="leaf" aria-hidden="true"></i>작은 틴 하나에 <em>담았습니다</em></p>
    <div class="mani-foot mono rv"><span>Alcohol-free</span><span>Wax &amp; Oil</span><span>Refillable Tin</span><span>From New Zealand</span></div>
   </div>
  </section>
@@ -333,31 +344,31 @@ footer a{border-bottom:1px solid var(--line)}
 
  <div class="make" id="make">
   <div class="sticky">
-   <canvas id="mkgl" role="img" aria-label="재료가 하늘에서 내려와 금속 틴에 담기고, 녹아 채워진 뒤 뚜껑이 닫히는 장면"></canvas>
+   <canvas id="mkcv" role="img" aria-label="Narié 블루 틴의 뚜껑이 열리고, 크림 같은 고체 향 위에 손끝으로 쓸어 담은 자국이 남는 장면"></canvas>
+   <div class="shade"></div>
    <div class="mk-panel">
-    <span class="mono label">Made of New Zealand</span>
-    <h2 class="kh">재료에서 틴까지</h2>
-    <p>스크롤할수록 재료가 하나씩 내려와, 한 틴의 고체 향이 됩니다.</p>
+    <span class="mono label">The first touch</span>
+    <h2 class="kh">틴을 여는 순간</h2>
+    <p>스크롤을 천천히 내려 보세요. 처음 틴을 열어 보는 순간을 그대로 옮겼습니다.</p>
     <ol class="mk-steps" id="mkSteps">
-     <li><b>·</b><span>빈 틴<small>다 쓰면 다시 채우는 금속 틴</small></span></li>
-     <li><b>i</b><span>왁스<small>체온에 천천히 녹는 고체 향의 베이스</small></span></li>
-     <li><b>ii</b><span>오일<small>알코올 없이, 피부 가까이 머물도록</small></span></li>
-     <li><b>iii</b><span id="mkScent">향 · Hay · White Musk · Soft Wood<small id="mkScentK">P·01 Pasture Dawn — 새벽 초원</small></span></li>
-     <li><b>iv</b><span>녹여 채우기<small>재료가 하나로 녹아 틴을 채웁니다</small></span></li>
-     <li><b>v</b><span>닫기<small>뚜껑이 내려와 닫히면, 한 장면의 뉴질랜드</small></span></li>
+     <li><b>i</b><span>손바닥만 한 틴<small>지름 56mm, 주머니에 들어가는 리필 틴</small></span></li>
+     <li><b>ii</b><span>뚜껑을 들어 올리면<small>찰칵 소리 없이, 부드럽게 열리도록</small></span></li>
+     <li><b>iii</b><span>크림 같은 고체 향<small>알코올 없이 왁스와 오일에 담아, 체온에 천천히 녹습니다</small></span></li>
+     <li><b>iv</b><span>손끝으로 한 번<small>가볍게 쓸어 담아 손목 안쪽, 귀 뒤에 펴 바릅니다</small></span></li>
     </ol>
-    <div class="mk-pick" id="mkPick" aria-label="향 고르기">
-     <button type="button" id="mk1" data-i="0" aria-pressed="true">P·01</button><button type="button" id="mk2" data-i="1" aria-pressed="false">P·02</button><button type="button" id="mk3" data-i="2" aria-pressed="false">P·03</button><button type="button" id="mk4" data-i="3" aria-pressed="false">P·04</button>
-    </div>
    </div>
    <div class="mk-card" id="mkCard" aria-live="polite">
-    <span class="mono" id="mkNo" style="color:var(--accent-ink)">P·01 · Paysage</span>
+    <span class="mono" id="mkNo" style="color:var(--coral)">P·01 · Paysage</span>
     <h3 id="mkName">Pasture Dawn</h3>
     <p class="ko" id="mkKo">새벽 초원 · 고체 향수</p>
     <p class="nt" id="mkNotes">Hay · White Musk · Soft Wood</p>
+    <div class="mk-pick" id="mkPick" aria-label="향 고르기">
+     <button type="button" data-i="0" aria-pressed="true" style="--w:#e0c99a"><i></i>P·01</button><button type="button" data-i="1" aria-pressed="false" style="--w:#cfd8d6"><i></i>P·02</button><button type="button" data-i="2" aria-pressed="false" style="--w:#c3d1bd"><i></i>P·03</button><button type="button" data-i="3" aria-pressed="false" style="--w:#e9c29c"><i></i>P·04</button>
+    </div>
     <span class="soon2"><i></i>출시 준비 중</span>
-    <p class="tiny">틴을 끌어서 돌려 보세요</p>
+    <p class="tiny">제품 이미지는 출시 전 렌더링입니다</p>
    </div>
+   <span class="mono mk-load" id="mkLoad">Loading 0%</span>
    <div class="mk-meter" aria-hidden="true"><i id="mkMeter"></i></div>
   </div>
  </div>
@@ -374,25 +385,25 @@ footer a{border-bottom:1px solid var(--line)}
    </div>
    <div class="notes">
     <article class="note notch rv">
-     <div class="mono"><span><i class="dot" style="background:#b9a37c"></i>Note 01</span><span>Dawn</span></div>
+     <div class="mono"><span><i class="dot" style="background:#e27a5e"></i>Note 01</span><span>Dawn</span></div>
      <h3>Pasture Dawn</h3><p class="ko">새벽 초원</p>
      <p class="tx">안개가 천천히 걷히는 시간. 양떼가 머물다 간 풀밭에 마른 건초 냄새와 포근한 온기가 남아 있었다.</p>
      <dl><dt>Air</dt><dd>Cool, damp</dd><dt>Notes</dt><dd>Hay · White Musk · Soft Wood</dd></dl>
     </article>
     <article class="note notch rv">
-     <div class="mono"><span><i class="dot" style="background:#9aa8ae"></i>Note 02</span><span>Noon</span></div>
+     <div class="mono"><span><i class="dot" style="background:#8fa8c6"></i>Note 02</span><span>Noon</span></div>
      <h3>Southern Alps</h3><p class="ko">설산의 바람</p>
      <p class="tx">남섬의 설산을 넘어온 바람은 차고 맑았다. 숨을 들이쉬면 허브와 돌, 나무의 결이 함께 느껴졌다.</p>
      <dl><dt>Air</dt><dd>Crisp, clear</dd><dt>Notes</dt><dd>Cool Herbs · Cedarwood · Mineral</dd></dl>
     </article>
     <article class="note notch rv">
-     <div class="mono"><span><i class="dot" style="background:#7f9a8c"></i>Note 03</span><span>Afternoon</span></div>
+     <div class="mono"><span><i class="dot" style="background:#4f6f94"></i>Note 03</span><span>Afternoon</span></div>
      <h3>Lake Wakatipu</h3><p class="ko">호수와 숲</p>
      <p class="tx">호숫가 숲길은 늘 젖어 있었다. 고사리와 이끼가 물기를 머금고, 수면은 아무 소리 없이 하늘을 담았다.</p>
      <dl><dt>Air</dt><dd>Soft, humid</dd><dt>Notes</dt><dd>Fern · Green Leaf · Moss</dd></dl>
     </article>
     <article class="note notch rv">
-     <div class="mono"><span><i class="dot" style="background:#c89a74"></i>Note 04</span><span>Golden hour</span></div>
+     <div class="mono"><span><i class="dot" style="background:#f0a98f"></i>Note 04</span><span>Golden hour</span></div>
      <h3>Wildflower</h3><p class="ko">들꽃 언덕</p>
      <p class="tx">해가 기울 무렵의 언덕. 들꽃 사이로 따뜻한 빛이 번지고, 꿀처럼 달콤한 공기가 천천히 내려앉았다.</p>
      <dl><dt>Air</dt><dd>Warm, golden</dd><dt>Notes</dt><dd>Mānuka Honey · Wildflower · Citrus</dd></dl>
@@ -411,10 +422,10 @@ footer a{border-bottom:1px solid var(--line)}
     <p class="body rv">주머니에 들어가는 작은 금속 틴에 담은 고체 향수. 다 쓰면 다시 채워 오래 곁에 두는 방향을 준비하고 있습니다.</p>
    </div>
    <div class="tins">
-    <div class="tin-card rv"><div class="tin" style="--c:#d8c7a3"><span>Narié</span><small>P·01</small></div><h3>Pasture Dawn</h3><p class="ko">파스처 던 · 새벽 초원</p><p class="mono">Hay · Musk · Wood</p></div>
-    <div class="tin-card rv"><div class="tin" style="--c:#c3cbcd"><span>Narié</span><small>P·02</small></div><h3>Southern Alps</h3><p class="ko">서던 알프스 · 설산의 바람</p><p class="mono">Herbs · Cedar · Mineral</p></div>
-    <div class="tin-card rv"><div class="tin" style="--c:#aebfb2"><span>Narié</span><small>P·03</small></div><h3>Lake Wakatipu</h3><p class="ko">레이크 와카티푸 · 호수와 숲</p><p class="mono">Fern · Leaf · Moss</p></div>
-    <div class="tin-card rv"><div class="tin" style="--c:#dcb796"><span>Narié</span><small>P·04</small></div><h3>Wildflower</h3><p class="ko">와일드플라워 · 들꽃 언덕</p><p class="mono">Honey · Flower · Citrus</p></div>
+    <div class="tin-card rv"><div class="sw"><img src="tin/sw_p1.jpg" alt="P·01 Pasture Dawn 고체 향 표면" loading="lazy"></div><h3>Pasture Dawn</h3><p class="ko">파스처 던 · 새벽 초원</p><p class="mono">Hay · Musk · Wood</p></div>
+    <div class="tin-card rv"><div class="sw"><img src="tin/sw_p2.jpg" alt="P·02 Southern Alps 고체 향 표면" loading="lazy"></div><h3>Southern Alps</h3><p class="ko">서던 알프스 · 설산의 바람</p><p class="mono">Herbs · Cedar · Mineral</p></div>
+    <div class="tin-card rv"><div class="sw"><img src="tin/sw_p3.jpg" alt="P·03 Lake Wakatipu 고체 향 표면" loading="lazy"></div><h3>Lake Wakatipu</h3><p class="ko">레이크 와카티푸 · 호수와 숲</p><p class="mono">Fern · Leaf · Moss</p></div>
+    <div class="tin-card rv"><div class="sw"><img src="tin/sw_p4.jpg" alt="P·04 Wildflower 고체 향 표면" loading="lazy"></div><h3>Wildflower</h3><p class="ko">와일드플라워 · 들꽃 언덕</p><p class="mono">Honey · Flower · Citrus</p></div>
    </div>
   </div>
  </section>
@@ -535,132 +546,42 @@ footer a{border-bottom:1px solid var(--line)}
 })();
 </script>
 <script>
-/* making — 3D section (loads three.js only when the section comes near) */
+/* opening the tin — 64 rendered frames, scrubbed by scroll; finals per scent */
 (function(){
  var make=document.getElementById('make');if(!make)return;
- var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
- var SC=[
-  {name:'Pasture Dawn',ko:'새벽 초원',notes:'Hay · White Musk · Soft Wood',tin:'#cbb68e',wax:'#eadcbf',item:'hay',ic:['#d9bf7a','#c9a95f','#efe3c6']},
-  {name:'Southern Alps',ko:'설산의 바람',notes:'Cool Herbs · Cedarwood · Mineral',tin:'#aab6ba',wax:'#e1e7e5',item:'herb',ic:['#7f9a7a','#5f7d60','#a58a68']},
-  {name:'Lake Wakatipu',ko:'호수와 숲',notes:'Fern · Green Leaf · Moss',tin:'#95ab9b',wax:'#d9e4d8',item:'fern',ic:['#5e7f55','#47683f','#7d9a6a']},
-  {name:'Wildflower',ko:'들꽃 언덕',notes:'Mānuka Honey · Wildflower · Citrus',tin:'#d0a67f',wax:'#f0d6b9',item:'petal',ic:['#e9c9d8','#f3e0b5','#d9a441']}];
- var $=function(id){return document.getElementById(id)};
+ var N=64,BASE='tin/',frames=new Array(N),loaded=0,started=false,finIm=new Image(),finA=0;
+ var SC=[{name:'Pasture Dawn',ko:'새벽 초원',notes:'Hay · White Musk · Soft Wood'},{name:'Southern Alps',ko:'설산의 바람',notes:'Cool Herbs · Cedarwood · Mineral'},{name:'Lake Wakatipu',ko:'호수와 숲',notes:'Fern · Green Leaf · Moss'},{name:'Wildflower',ko:'들꽃 언덕',notes:'Mānuka Honey · Wildflower · Citrus'}];
+ var $=function(id){return document.getElementById(id)},cv=$('mkcv'),cx=cv.getContext('2d'),card=$('mkCard');
  var steps=[].slice.call(document.querySelectorAll('#mkSteps li')),pk=[].slice.call(document.querySelectorAll('#mkPick button'));
- var clamp=function(x,a,b){a=a||0;b=b===undefined?1:b;return Math.min(b,Math.max(a,x))},sm=function(a,b,x){var t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
- var scent=0,onScent=null,P=0,WIN=[0,.14,.34,.54,.7,.84,1.01];
- function setScent(i){scent=i;pk.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});var s=SC[i];
-  $('mkScent').firstChild.nodeValue='향 · '+s.notes;$('mkScentK').textContent='P·0'+(i+1)+' '+s.name+' — '+s.ko;
-  $('mkNo').textContent='P·0'+(i+1)+' · Paysage';$('mkName').textContent=s.name;$('mkKo').textContent=s.ko+' · 고체 향수';$('mkNotes').textContent=s.notes;onScent&&onScent(i)}
- pk.forEach(function(b){b.addEventListener('click',function(){setScent(+b.dataset.i)})});
+ var WIN=[0,.24,.45,.64,1.01],scent=0,picked=false,lastIdx=-1,P=0,Pd=0;
+ function clamp(x){return Math.max(0,Math.min(1,x))}
+ function setScent(i,user){scent=i;if(user)picked=true;pk.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});var s=SC[i];
+  $('mkNo').textContent='P·0'+(i+1)+' · Paysage';$('mkName').textContent=s.name;$('mkKo').textContent=s.ko+' · 고체 향수';$('mkNotes').textContent=s.notes;
+  finIm.src=BASE+'fin_p'+(i+1)+'.jpg';finIm.onload=function(){lastIdx=-1};finA=0}
+ pk.forEach(function(b){b.addEventListener('click',function(){setScent(+b.dataset.i,true)})});
  [].slice.call(document.querySelectorAll('#scenes button')).forEach(function(b){b.addEventListener('click',function(){setScent(+b.dataset.i)})});
+ setScent(window.__nzScene||0);
+ function size(){var r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);lastIdx=-1}
+ addEventListener('resize',size);size();
+ function place(im){var W=cv.width,H=cv.height,iw=im.naturalWidth,ih=im.naturalHeight,wide=W/H>1.25,
+   L=wide?W*.3:0,RW=W-L,s=Math.max(RW/iw,H/ih),w=iw*s,h=ih*s;return[L+(RW-w)/2,(H-h)/2,w,h]}
+ function draw(i){var im=frames[i];if(!im||!im.naturalWidth){for(var k=1;k<N;k++){var a=frames[i-k],b=frames[i+k];if(a&&a.naturalWidth){im=a;break}if(b&&b.naturalWidth){im=b;break}}}if(!im||!im.naturalWidth)return;
+  cx.fillStyle='#efe7dc';cx.fillRect(0,0,cv.width,cv.height);var r=place(im);cx.drawImage(im,r[0],r[1],r[2],r[3]);
+  if(finA>0&&finIm.naturalWidth){cx.globalAlpha=finA;r=place(finIm);cx.drawImage(finIm,r[0],r[1],r[2],r[3]);cx.globalAlpha=1}}
+ function load(){if(started)return;started=true;
+  var order=[0,N-1];for(var step=16;step>=1;step=step/2|0){for(var i=0;i<N;i+=step)if(order.indexOf(i)<0)order.push(i);if(step===1)break}
+  order.forEach(function(i){var im=new Image();im.decoding='async';im.onload=function(){loaded++;$('mkLoad').textContent='Loading '+Math.round(loaded/N*100)+'%';if(loaded===N)$('mkLoad').style.opacity=0;lastIdx=-1};
+   im.onerror=function(){if(i===0)make.classList.add('noimg')};im.src=BASE+String(i+1).padStart(3,'0')+'.jpg';frames[i]=im})}
+ new IntersectionObserver(function(es){if(es[0].isIntersecting)load()},{rootMargin:'1400px 0px'}).observe(make);
  function progress(){var r=make.getBoundingClientRect(),span=r.height-innerHeight;return clamp(-r.top/Math.max(1,span))}
- function ui(p){var k=-1;for(var i=0;i<6;i++)if(p>=WIN[i]&&p<WIN[i+1])k=i;steps.forEach(function(li,i){li.classList.toggle('on',i===k)});$('mkMeter').style.width=(p*100).toFixed(1)+'%';$('mkCard').classList.toggle('on',p>.93)}
- function fail(){make.classList.add('nogl')}
- function init(){
-  var T=window.THREE;if(!T)return fail();
-  var cv=$('mkgl'),R;try{R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return fail()}
-  R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;
-  var L=function(h){return new T.Color(h).convertSRGBToLinear()};
-  var scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,80),narrow=false;
-  var env=new T.Scene(),eg=new T.SphereGeometry(10,32,16),cols=[],top=new T.Color('#fff7ea'),bot=new T.Color('#8d8476');
-  for(var k=0;k<eg.attributes.position.count;k++){var y=eg.attributes.position.getY(k)/10,c=bot.clone().lerp(top,(y+1)/2);cols.push(c.r,c.g,c.b)}
-  eg.setAttribute('color',new T.Float32BufferAttribute(cols,3));env.add(new T.Mesh(eg,new T.MeshBasicMaterial({vertexColors:true,side:T.BackSide})));
-  var bx=new T.Mesh(new T.PlaneGeometry(8,3),new T.MeshBasicMaterial({color:0xffffff}));bx.position.set(0,6,3);bx.lookAt(0,0,0);env.add(bx);
-  scene.environment=new T.PMREMGenerator(R).fromScene(env,.03).texture;
-  scene.add(new T.HemisphereLight(0xfff6e8,0x8a8070,.45));
-  var key=new T.DirectionalLight(0xffffff,.85);key.position.set(3,6,5);scene.add(key);
-  var rim=new T.DirectionalLight(0xffc98a,1);rim.position.set(-4,2.5,-5);scene.add(rim);
-  var paint=new T.MeshStandardMaterial({color:L(SC[0].tin),metalness:.42,roughness:.42,envMapIntensity:.7,side:T.DoubleSide});
-  var inner=new T.MeshStandardMaterial({color:L('#c9c2b5'),metalness:.85,roughness:.3,side:T.DoubleSide});
-  var waxM=new T.MeshStandardMaterial({color:L('#e3c27a'),metalness:0,roughness:.5});
-  var lidCv=document.createElement('canvas');lidCv.width=lidCv.height=1024;var tex=new T.CanvasTexture(lidCv);tex.encoding=T.sRGBEncoding;tex.anisotropy=4;
-  var lidTop=new T.MeshStandardMaterial({map:tex,color:L(SC[0].tin),metalness:.4,roughness:.44,envMapIntensity:.7});
-  function drawLid(i){var c=lidCv.getContext('2d'),S=1024,m=S/2;c.fillStyle='#fff';c.fillRect(0,0,S,S);c.strokeStyle='rgba(60,52,40,.28)';c.lineWidth=6;c.beginPath();c.arc(m,m,S*.43,0,7);c.stroke();c.fillStyle='rgba(45,38,28,.78)';c.textAlign='center';c.textBaseline='middle';c.font='150px Italiana, serif';c.fillText('N a r i é',m,m-20);c.font='500 40px "Geist Mono", monospace';c.fillStyle='rgba(45,38,28,.6)';c.fillText('P·0'+(i+1),m,m+110);tex.needsUpdate=true}
-  drawLid(0);if(document.fonts)document.fonts.ready.then(function(){drawLid(scent)});
-  var V=function(a){return a.map(function(p){return new T.Vector2(p[0],p[1])})};
-  var base=new T.Mesh(new T.LatheGeometry(V([[0,0],[.95,0],[1,.04],[1,.46],[.955,.48],[.94,.44]]),96),paint);
-  var wall=new T.Mesh(new T.CylinderGeometry(.94,.94,.42,96,1,true),inner);wall.position.y=.23;
-  var floor=new T.Mesh(new T.CircleGeometry(.94,64),inner);floor.rotation.x=-Math.PI/2;floor.position.y=.02;
-  var wax=new T.Mesh(new T.CylinderGeometry(.935,.935,1,96),waxM);
-  var lid=new T.Group();lid.add(new T.Mesh(new T.LatheGeometry(V([[1.005,0],[1.03,.01],[1.03,.21],[1,.25],[.97,.255]]),96),paint));
-  var lf=new T.Mesh(new T.CircleGeometry(.975,96),lidTop);lf.rotation.x=-Math.PI/2;lf.position.y=.255;lid.add(lf);
-  var spin=new T.Group();spin.add(base,wall,floor,wax);var tilt=new T.Group();tilt.add(spin,lid);var root=new T.Group();root.add(tilt);scene.add(root);
-  var sc=document.createElement('canvas');sc.width=sc.height=256;var sx=sc.getContext('2d'),sg=sx.createRadialGradient(128,128,0,128,128,128);sg.addColorStop(0,'rgba(40,32,22,.4)');sg.addColorStop(1,'rgba(40,32,22,0)');sx.fillStyle=sg;sx.fillRect(0,0,256,256);
-  var shadow=new T.Mesh(new T.PlaneGeometry(3.6,3.6),new T.MeshBasicMaterial({map:new T.CanvasTexture(sc),transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-.02;root.add(shadow);
-  /* ---- ingredients that look like the real thing ---- */
-  var seed=7,rnd=function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
-  function merge(parts){var pos=[],nor=[],col=[];parts.forEach(function(p){var g=p.g;g.computeVertexNormals();if(g.index)g=g.toNonIndexed();var a=g.attributes.position.array,n=g.attributes.normal.array,c=L(p.c);for(var i=0;i<a.length;i++){pos.push(a[i]);nor.push(n[i])}for(var j=0;j<a.length/3;j++){var v=p.v?1+(rnd()-.5)*p.v:1;col.push(c.r*v,c.g*v,c.b*v)}});
-   var g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));return g}
-  function leafG(w,l,cup){var s=new T.Shape();s.moveTo(0,-l/2);s.quadraticCurveTo(w,0,0,l/2);s.quadraticCurveTo(-w,0,0,-l/2);var g=new T.ShapeGeometry(s,5);g.rotateX(-Math.PI/2);var a=g.attributes.position;for(var i=0;i<a.count;i++){var x=a.getX(i);a.setY(i,(cup||0)*x*x*40)}return g}
-  function tube(pts,r,seg){return new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(function(p){return new T.Vector3(p[0],p[1],p[2])})),seg||12,r,5,false)}
-  function lump(r,d,sy){var g=new T.IcosahedronGeometry(r,d);var a=g.attributes.position;for(var i=0;i<a.count;i++){var f=.75+rnd()*.5;a.setXYZ(i,a.getX(i)*f,a.getY(i)*f*(sy||1),a.getZ(i)*f)}return g}
-  function frond(){var P=[],n=13,len=.5;P.push({g:tube([[0,0,-len/2-.06],[0,.02,0],[.02,0,len/2]],.006),c:'#3f5a34'});
-   for(var i=0;i<n;i++){var t=i/(n-1),z=-len/2+t*len,s=(1-t*.75)*.11;[-1,1].forEach(function(d){var g=leafG(s*.22,s,.4);g.rotateY(d*(Math.PI/2-.45));g.translate(d*s*.45,.01,z);P.push({g:g,c:['#5e7f55','#4f7347','#6d8d5d'][i%3],v:.12})})}return merge(P)}
-  function sprig(needle,col){var P=[],len=.42;P.push({g:tube([[0,0,-len/2],[.015,.01,0],[0,0,len/2]],.005),c:'#6b5a42'});
-   for(var i=0;i<22;i++){var t=i/21,z=-len/2+.03+t*(len-.06),d=i%2?1:-1,g=leafG(needle*.18,needle,.1);g.rotateY(d*(Math.PI/2-.7));g.translate(d*needle*.4,.008,z);P.push({g:g,c:col[i%col.length],v:.15})}return merge(P)}
-  function hay(){var P=[];for(var i=0;i<11;i++){var l=.3+rnd()*.2,o=(rnd()-.5)*.05,b=(rnd()-.5)*.06;P.push({g:tube([[o,0,-l/2],[o+b,.01,0],[o-b*.5,0,l/2]],.005+rnd()*.004,8),c:['#d9bf7a','#c9a95f','#b8964c','#e6d39a'][i%4],v:.1})}return merge(P)}
-  function curl(r,turns,col){var pts=[];for(var i=0;i<=24;i++){var a=i/24*turns*Math.PI*2;pts.push([Math.cos(a)*r,i/24*.03,Math.sin(a)*r*.7])}return merge([{g:tube(pts,.006,30),c:col,v:.1}])}
-  function flower(col){var P=[];for(var i=0;i<5;i++){var g=leafG(.032,.065,.9);g.translate(0,0,.034);g.rotateX(-.35);g.rotateY(i/5*Math.PI*2);P.push({g:g,c:col,v:.08})}P.push({g:new T.SphereGeometry(.016,10,8),c:'#d9a441'});return merge(P)}
-  function dropG(r){var pts=[];for(var i=0;i<=16;i++){var t=i/16,y=-r+t*r*2.6,rr=r*Math.sin(Math.PI*Math.min(1,t*1.25))*Math.pow(1-t,.35);pts.push(new T.Vector2(Math.max(.0005,rr),y))}return new T.LatheGeometry(pts,20)}
-  var mV=new T.MeshStandardMaterial({vertexColors:true,roughness:.62,metalness:0,side:T.DoubleSide});
-  var Phys=T.MeshPhysicalMaterial||T.MeshStandardMaterial;
-  var mBees=new Phys({color:L('#e0ad3f'),roughness:.38,metalness:0,clearcoat:.35}),mPlant=new Phys({color:L('#efe7d4'),roughness:.42,metalness:0,clearcoat:.3});
-  var mOil=new Phys({color:L('#d29a12'),roughness:.05,metalness:0,clearcoat:1,transparent:true,opacity:.82,envMapIntensity:1.1});
-  var mHoney=new Phys({color:L('#b8741a'),roughness:.04,metalness:0,clearcoat:1,transparent:true,opacity:.88,envMapIntensity:1.5});
-  var pellet=new T.SphereGeometry(.058,18,10);pellet.scale(1,.42,1);var dropGeo=dropG(.055);
-  var items=[],scentItems=[];
-  /* kind: 'flat' lies down when it lands, 'drop' stays upright */
-  function add(list,a,b,out){var n=list.length;list.forEach(function(d,i){var m=new T.Mesh(d.g,d.m),ang=rnd()*Math.PI*2,rr=Math.sqrt(rnd())*.72,sa=rnd()*Math.PI*2,sr=1.4+rnd()*2.2,t0=a+(i/n)*(b-a-.06);
-   var it={m:m,kind:d.k||'flat',t0:t0,t1:t0+.06+rnd()*.02,sx:Math.cos(sa)*sr,sz:Math.sin(sa)*sr*.6,sy:4.2+rnd()*2.2,ex:Math.cos(ang)*rr,ez:Math.sin(ang)*rr,ey:d.h?.04+(1-rr/.72)*d.h+rnd()*.04:.04+rnd()*.12,rx:rnd()*6,ry:rnd()*6,rz:rnd()*6,sp:1+rnd()*2,sc:(d.s||1)*(.8+rnd()*.4)};m.visible=false;spin.add(m);items.push(it);if(out)out.push(it)})}
-  var base1=[];for(var i=0;i<64;i++)base1.push({g:pellet,m:i%3?mBees:mPlant,s:.75+(i%5)*.13,h:.17});add(base1,.12,.36);
-  var base2=[];for(i=0;i<28;i++)base2.push({g:dropGeo,m:mOil,k:'drop',s:1.2+(i%4)*.12});add(base2,.36,.54);
-  /* oil: a thin pouring stream and a glossy layer rising in the tin */
-  var stream=new T.Mesh(new T.CylinderGeometry(.04,.03,1,18,1,true),new Phys({color:L('#d29a12'),roughness:.05,clearcoat:1,transparent:true,opacity:.82,envMapIntensity:1.1}));stream.visible=false;spin.add(stream);
-  var pool=new T.Mesh(new T.CylinderGeometry(.93,.93,1,72),new Phys({color:L('#c98d10'),roughness:.04,clearcoat:1,transparent:true,opacity:.7,envMapIntensity:1.1}));pool.visible=false;spin.add(pool);
-  var REC={
-   hay:function(){var L1=[];for(var i=0;i<16;i++)L1.push({g:hay(),m:mV,s:1.35});for(i=0;i<8;i++)L1.push({g:curl(.03+rnd()*.015,1.4,'#d6b483'),m:mV,s:1.6});return L1},
-   herb:function(){var L1=[];for(var i=0;i<12;i++)L1.push({g:sprig(.075,['#4f6b4a','#5f7d60','#6b8a66']),m:mV,s:1.5});for(i=0;i<8;i++)L1.push({g:sprig(.06,['#8a9a86','#9aab95']),m:mV,s:1.4});for(i=0;i<6;i++)L1.push({g:lump(.035,1,.7),m:new T.MeshStandardMaterial({color:L(['#9aa3a6','#b5bbbd','#7f888b'][i%3]),roughness:.8,flatShading:true})});return L1},
-   fern:function(){var L1=[];for(var i=0;i<11;i++)L1.push({g:frond(),m:mV,s:1.3});var moss=new T.MeshStandardMaterial({color:L('#5f7f43'),roughness:.95,flatShading:true});for(i=0;i<10;i++)L1.push({g:lump(.05,1,.55),m:moss,s:1.3});for(i=0;i<8;i++)L1.push({g:merge([{g:leafG(.03,.16,.3),c:'#6d8d5d',v:.1}]),m:mV,s:1.5});return L1},
-   petal:function(){var L1=[],cs=['#e9c3d2','#f3e3c0','#d9d2ef','#f0d0b8'];for(var i=0;i<14;i++)L1.push({g:flower(cs[i%4]),m:mV,s:2});for(i=0;i<8;i++)L1.push({g:dropGeo,m:mHoney,k:'drop',s:1.2});for(i=0;i<6;i++)L1.push({g:curl(.028,1.1,'#e39a3a'),m:mV,s:1.8});return L1}};
-  function buildScent(i){scentItems.forEach(function(it){spin.remove(it.m);items.splice(items.indexOf(it),1)});scentItems.length=0;seed=31+i;var list=REC[SC[i].item]();
-   for(var k=list.length-1;k>0;k--){var j=Math.floor(rnd()*(k+1)),tmp=list[k];list[k]=list[j];list[j]=tmp}add(list,.54,.7,scentItems)}
-  buildScent(0);
-  var waxFrom=L('#e3c27a');
-  onScent=function(i){buildScent(i);drawLid(i);paint.color.copy(L(SC[i].tin));lidTop.color.copy(paint.color)};if(scent)onScent(scent);
-  /* drag to turn the finished tin */
-  var drag=false,lx=0,vel=0,dragA=0;
-  cv.addEventListener('pointerdown',function(e){if(P<.88)return;drag=true;lx=e.clientX;vel=0;cv.setPointerCapture(e.pointerId)});
-  cv.addEventListener('pointermove',function(e){if(!drag)return;var d=(e.clientX-lx)/cv.clientWidth*5;lx=e.clientX;dragA+=d;vel=d});
-  var up=function(){drag=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-  function resize(){var w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();narrow=cam.aspect<1.1;root.scale.setScalar(narrow?.64:1)}
-  resize();new ResizeObserver(resize).observe(cv);
-  return function(now,p){
-   var t=now/1000,close=sm(.84,1,p);
-   cam.position.set(0,3.0-.7*close,6.4+.8*close);cam.lookAt(0,.25+.1*close-(narrow?close*.9:0),0);
-   if(!drag){dragA+=vel;vel*=.94}
-   var ent=sm(.005,.1,p),e=1-Math.pow(1-ent,3);root.position.set((narrow?0:.32*(1-close))+(1-e)*(narrow?1.6:3.2),(1-e)*5.5,0);tilt.rotation.z=(1-e)*-.7;shadow.position.y=-.02-root.position.y;shadow.material.opacity=e;spin.rotation.y=(RM?0:t*.12)+p*2.2+dragA;tilt.rotation.x=.08+close*.32;
-   var wl=.02+.33*sm(.7,.84,p);waxM.color.copy(waxFrom.clone().lerp(L(SC[scent].wax),sm(.72,.86,p)));
-   wax.scale.y=Math.max(.001,wl-.02);wax.position.y=.02+(wl-.02)/2;wax.visible=wl>.03;
-   var ol=.02+.08*sm(.38,.56,p);pool.scale.y=ol-.015;pool.position.y=.015+(ol-.015)/2;pool.visible=p>.38&&wl<ol+.02;
-   var sr=sm(.35,.39,p)*(1-sm(.5,.55,p));stream.visible=sr>.01;if(stream.visible){var top=5.5;stream.scale.set(sr,top-ol,sr);stream.position.set(.15+Math.sin(t*1.3)*.03,ol+(top-ol)/2,-.1);stream.rotation.y=-spin.rotation.y}
-   var lp=sm(.84,.93,p);lid.position.set(0,.3+(1-lp)*5.2,0);lid.rotation.set((1-lp)*.6,spin.rotation.y,(1-lp)*.3);lid.visible=p>.8;
-   items.forEach(function(it){var l=clamp((p-it.t0)/(it.t1-it.t0));if(l<=0){it.m.visible=false;return}
-    var fall=Math.pow(l,1.5),hz=1-Math.pow(1-l,2),sway=(1-l)*Math.sin(t*it.sp+it.rx)*.25;
-    it.m.position.set(it.sx+(it.ex-it.sx)*hz+sway,it.sy+(it.ey-it.sy)*fall,it.sz+(it.ez-it.sz)*hz);
-    var k=1-l,tb=it.kind==='drop'?.25:1;it.m.rotation.set((it.rx+t*it.sp)*k*tb,it.ry+t*it.sp*.7*k,(it.rz+t*it.sp*.5)*k*tb);
-    var melt=clamp((wl-it.ey)/.06);
-    it.m.scale.setScalar(Math.max(.001,it.sc*(1-melt)));
-    it.m.visible=melt<1});
-   R.render(scene,cam)};
- }
- var frame=null,started=false;
- function start(){if(started)return;started=true;
-  var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-  s.onload=function(){try{frame=init()}catch(e){frame=null}if(!frame)fail()};s.onerror=fail;document.head.appendChild(s)}
- var io=new IntersectionObserver(function(es){if(es[0].isIntersecting)start()},{rootMargin:'600px 0px'});io.observe(make);
- var Pd=0,lastT=0;
- function loop(now){var dt=Math.min(.1,(now-(lastT||now))/1000);lastT=now;P=progress();Pd+=(P-Pd)*Math.min(1,dt*2.5);if(Math.abs(P-Pd)<.0005)Pd=P;ui(Pd);var r=make.getBoundingClientRect();if(frame&&r.top<innerHeight&&r.bottom>0)frame(now,Pd);requestAnimationFrame(loop)}
- if(window.__nzScene)setScent(window.__nzScene);ui(0);requestAnimationFrame(loop);
+ function loop(){P=progress();Pd+=(P-Pd)*.18;if(Math.abs(P-Pd)<.0004)Pd=P;
+  var end=Pd>.965,ta=end?1:0;if(Math.abs(finA-ta)>.01){finA+=(ta-finA)*.12;lastIdx=-1}else finA=ta;
+  var idx=Math.round(Pd*(N-1));if(idx!==lastIdx){draw(idx);lastIdx=idx}
+  var k=-1;for(var i=0;i<4;i++)if(Pd>=WIN[i]&&Pd<WIN[i+1])k=i;steps.forEach(function(li,i){li.classList.toggle('on',i===k)});
+  $('mkMeter').style.width=(Pd*100).toFixed(1)+'%';
+  card.classList.toggle('on',end);
+  requestAnimationFrame(loop)}
+ requestAnimationFrame(loop);
 })();
 </script>
 </body>
