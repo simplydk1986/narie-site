@@ -5,9 +5,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Narié — Scents of a New Zealand landscape</title>
-<meta name="claude:search" content="Website for Narié, a solid perfume brand in preparation. The first screen shows a New Zealand landscape film inside a tall arched window beside four scent choices, in ivory, blue and coral, followed by a 3D tin-opening scroll and scent journal cards. Like a boutique fragrance landing page.">
+<meta name="claude:search" content="Website for Narié, a solid perfume brand in preparation. The first screen shows a New Zealand landscape film inside a tall arched window beside four scent choices, in deep navy with coral and ivory, followed by a 3D tin-opening scroll and scent journal cards. Like a boutique fragrance landing page.">
 <meta name="description" content="Narié는 뉴질랜드에서 마주한 풍경을 향으로 기록하는 고체 향 브랜드입니다. 첫 컬렉션 Paysage, 출시 준비 중.">
-<meta name="theme-color" content="#f4efe5">
+<meta name="theme-color" content="#14213a">
 <link rel="preload" href="contour.svg" as="image" type="image/svg+xml">
 <link rel="canonical" href="https://narieofficial.com/">
 <meta property="og:title" content="Narié — Scents of a New Zealand landscape">
@@ -341,6 +341,33 @@ header:not(.solid):not(.open) .nav .loc{color:var(--soft)}
  .archhero .scenes .t{font-size:20px}
 }
 @media (prefers-reduced-motion:reduce){.stamp svg{animation:none}}
+
+/* ===== v6 — Night lake: deep navy with coral and ivory (set apart from NESHA's cream & sage) ===== */
+:root{--bone:#14213a;--paper:#1b2b47;--ink:#f2ebe0;--soft:#b8c2d1;--line:rgba(242,235,224,.16);--char:#0d1628;
+ --blue:#8fa8c6;--blue-soft:#2c4366;--coral:#e8876b;--coral-soft:#f3c2b1;--coral-ink:#f0a189}
+body{background:var(--bone);color:var(--ink)}
+header.solid,header.open{background:rgba(20,33,58,.9);box-shadow:0 1px 0 var(--line)}
+.archhero .scenes button{color:#9aa6b8}
+.archhero .ig-cta{background:var(--coral);color:#14213a}
+.archhero .ig-cta:hover{background:#f19a80}
+.archhero .ig-cta svg,.archhero .ig-cta b{color:#14213a}
+.arch.film{background:#2c4366}
+.stamp{background:#1b2b47;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.stamp text{fill:#b8c2d1}
+.window .frame{border-color:rgba(240,161,137,.35)}
+.topo::before{opacity:.28;filter:invert(1) hue-rotate(180deg) brightness(1.1)}
+.mani em{color:var(--coral-ink)}
+.note{border-top-color:var(--coral)}
+.collection{background:#182742}
+.tin{box-shadow:0 26px 44px -18px rgba(0,0,0,.6),inset 0 -8px 16px rgba(0,0,0,.12)}
+.maison{background:var(--char)}
+.soon{background:transparent;border-color:var(--coral-ink)}
+a.soon:hover{background:var(--coral);color:#14213a}
+.mnav{background:#1b2b47}
+/* the tin scene keeps its lit ivory studio, like a window of light in the night */
+.make{--ink:#1d2939;--soft:#5d6876;--line:#ddd6c9;--paper:#fbf8f2;--coral-ink:#a9472e;color:var(--ink);background:#efe8dc}
+.make .mk-card .soon2{background:#1d2939;color:#f4efe5}
+@media (max-width:860px){.make .mk-panel{background:rgba(244,239,229,.92)}}
 </style>
 </head>
 <body data-scene="1">
