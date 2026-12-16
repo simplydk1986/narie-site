@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Narié — Scents of a New Zealand landscape</title>
+<meta name="claude:search" content="Website for Narié, a solid perfume brand in preparation. The first screen shows a New Zealand landscape film inside a tall arched window beside four scent choices, in ivory, blue and coral, followed by a 3D tin-opening scroll and scent journal cards. Like a boutique fragrance landing page.">
 <meta name="description" content="Narié는 뉴질랜드에서 마주한 풍경을 향으로 기록하는 고체 향 브랜드입니다. 첫 컬렉션 Paysage, 출시 준비 중.">
 <meta name="theme-color" content="#f4efe5">
 <link rel="preload" href="contour.svg" as="image" type="image/svg+xml">
@@ -295,6 +296,51 @@ footer a{border-bottom:1px solid var(--line)}
 a.soon{transition:background .3s,color .3s}a.soon:hover{background:var(--ink);color:var(--paper)}
 a.soon2{text-decoration:none}a.soon2:hover{background:#2c3c52}
 @media (max-width:860px){.menu-btn{display:inline-flex;align-items:center}.nav-r{gap:8px}.nav .loc{display:none}.ig-cta{margin-top:16px}}
+
+/* ===== v5 — the arch window returns (hero) ===== */
+header,header:not(.solid):not(.open){color:var(--ink)}
+header:not(.solid):not(.open) .nav .loc{color:var(--soft)}
+.stage.archhero{height:auto;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:104px 0 56px}
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:center;width:100%}
+.hero-txt .kick{color:var(--coral-ink)}
+.hero-txt h1{margin:22px 0 14px;font-size:clamp(30px,3.5vw,50px);line-height:1.42}
+.hero-txt h1 span{display:block;white-space:nowrap}
+.hero-txt .en{font-size:clamp(20px,1.9vw,26px);color:var(--soft)}
+.hero-txt .now{margin-top:20px;display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--soft)}
+.hero-txt .now .mono b{font-weight:500;color:var(--ink)}
+.hero-txt .now #nzNow b{font-weight:500;color:var(--coral-ink)}
+.archhero .scenes{display:block;margin-top:30px;border-top:1px solid var(--line)}
+.archhero .scenes li{border-bottom:1px solid var(--line)}
+.archhero .scenes button{display:grid;grid-template-columns:54px 1fr auto;align-items:baseline;padding:15px 2px 14px;color:#5f6977}
+.archhero .scenes .n{font-family:var(--mono);font-size:11px;letter-spacing:.1em}
+.archhero .scenes .t{font-family:var(--latin);font-size:23px;line-height:1.2}
+.archhero .scenes .k{grid-column:auto;font-size:13px}
+.archhero .scenes button[aria-pressed="true"]{color:var(--ink)}
+.archhero .scenes button[aria-pressed="true"] .n{color:var(--coral-ink)}
+.archhero .scenes .bar{top:auto;bottom:-1px;height:1px;background:var(--coral-ink)}
+.archhero .scenes button:focus-visible{outline:1px solid var(--coral-ink);outline-offset:2px}
+.archhero .ig-cta{background:var(--ink);color:#f4efe5;box-shadow:none;margin-top:28px}
+.archhero .ig-cta:hover{background:#2c3c52}.archhero .ig-cta svg,.archhero .ig-cta b{color:var(--coral-soft)}
+.window{position:relative;aspect-ratio:4/5;max-height:78vh;justify-self:end;width:100%;max-width:560px}
+.arch.film{position:absolute;inset:0;border-radius:999px 999px 6px 6px;overflow:hidden;background:var(--blue)}
+.arch .par{inset:-3%}
+.arch .par video{filter:saturate(.75) contrast(.96) brightness(.95) sepia(.08)}
+.arch.film::after{background:linear-gradient(180deg,transparent 58%,rgba(18,28,44,.42))}
+.window .frame{position:absolute;inset:-14px;border:1px solid var(--line);border-radius:999px 999px 10px 10px;pointer-events:none}
+.arch .mood{display:block;position:absolute;left:28px;right:auto;top:auto;bottom:24px;z-index:3;text-align:left;color:#f7f4ef}
+.arch .mood .it{font-size:28px;margin-top:6px}
+.stamp{position:absolute;right:-26px;top:16%;width:104px;height:104px;border-radius:50%;background:var(--paper);display:grid;place-items:center;box-shadow:0 10px 30px rgba(31,29,26,.08);z-index:3}
+.stamp svg{width:92px;height:92px;animation:spin 40s linear infinite}
+.stamp b{position:absolute;font-family:var(--logo);font-weight:400;font-size:26px;color:var(--coral-ink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:860px){
+ .stage.archhero{padding:88px 0 40px}
+ .hero2{grid-template-columns:1fr;gap:36px}
+ .window{order:-1;justify-self:center;max-width:400px;max-height:none;aspect-ratio:4/4.7}
+ .stamp{right:-8px;width:82px;height:82px}.stamp svg{width:72px;height:72px}.stamp b{font-size:21px}
+ .archhero .scenes .t{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){.stamp svg{animation:none}}
 </style>
 </head>
 <body data-scene="1">
@@ -323,36 +369,36 @@ a.soon2{text-decoration:none}a.soon2:hover{background:#2c3c52}
 </header>
 
 <main id="top">
- <section class="stage" id="hero" aria-label="Narié — 지금 뉴질랜드의 풍경">
-  <div class="film" id="film">
-   <div class="par" id="arch">
-    <video muted playsinline loop preload="none" data-mood="Morning mist" data-hd="https://videos.pexels.com/video-files/32332404/13791847_1920_1080_60fps.mp4" data-sd="https://videos.pexels.com/video-files/32332404/13791846_1280_720_60fps.mp4"></video>
-    <video muted playsinline loop preload="none" data-mood="Alpine wind" data-hd="https://videos.pexels.com/video-files/4763824/4763824-hd_1920_1080_24fps.mp4" data-sd="https://videos.pexels.com/video-files/4763824/4763824-hd_1280_720_24fps.mp4"></video>
-    <video muted playsinline loop preload="none" data-mood="Rising mist" data-hd="https://videos.pexels.com/video-files/2711140/2711140-hd_1920_1080_24fps.mp4" data-sd="https://videos.pexels.com/video-files/2711140/2711140-hd_1280_720_24fps.mp4"></video>
-    <video muted playsinline loop preload="none" data-mood="Golden hour" data-hd="https://videos.pexels.com/video-files/9488583/9488583-hd_1920_1080_24fps.mp4" data-sd="https://videos.pexels.com/video-files/9488583/9488583-hd_1280_720_24fps.mp4"></video>
-   </div>
-   <div class="wordmark" aria-hidden="true">Narié</div>
-   <p class="mood"><span class="mono" id="moodNo">Scene 01</span><span class="it" id="moodTx">Morning mist</span></p>
-   <div class="hud">
-    <span class="mono kick">Paysage — Collection Nº 1<span class="x"> · Solid Perfume</span></span>
-    <div class="hud-row">
-     <div>
-      <h1 class="kh"><span>뉴질랜드의 한 장면을,</span><span>손바닥 위에</span></h1>
-      <p class="en it">A piece of New Zealand, held in your hand</p>
-      <a class="ig-cta" href="https://www.instagram.com/narie_hq/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg><span>인스타그램에서 먼저 만나기</span><b class="mono">@narie_hq</b></a>
-     </div>
-     <div class="clock" aria-live="off">
-      <span class="mono">Now in New Zealand</span>
-      <span class="t nzt">--:--</span>
-      <span class="now" id="nzNow">지금 뉴질랜드는 <b>새벽</b>입니다</span>
-     </div>
-    </div>
+ <section class="stage archhero" id="hero" aria-label="Narié — 지금 뉴질랜드의 풍경">
+  <div class="wrap hero2">
+   <div class="hero-txt">
+    <span class="mono kick">Paysage — Collection Nº 1 · Solid Perfume</span>
+    <h1 class="kh"><span>뉴질랜드의 한 장면을,</span><span>손바닥 위에</span></h1>
+    <p class="en it">A piece of New Zealand, held in your hand</p>
+    <p class="now"><span class="mono">Now in New Zealand · <b class="nzt">--:--</b></span><span id="nzNow">지금 뉴질랜드는 <b>새벽</b>입니다</span></p>
     <ol class="scenes" id="scenes" aria-label="풍경 선택">
      <li><button type="button" data-i="0" aria-pressed="true"><span class="n">P·01</span><span class="t">Pasture Dawn</span><span class="k">새벽 초원</span><span class="bar"></span></button></li>
      <li><button type="button" data-i="1" aria-pressed="false"><span class="n">P·02</span><span class="t">Southern Alps</span><span class="k">설산의 바람</span><span class="bar"></span></button></li>
      <li><button type="button" data-i="2" aria-pressed="false"><span class="n">P·03</span><span class="t">Lake Wakatipu</span><span class="k">호수와 숲</span><span class="bar"></span></button></li>
      <li><button type="button" data-i="3" aria-pressed="false"><span class="n">P·04</span><span class="t">Wildflower</span><span class="k">들꽃 언덕</span><span class="bar"></span></button></li>
     </ol>
+    <a class="ig-cta" href="https://www.instagram.com/narie_hq/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg><span>인스타그램에서 먼저 만나기</span><b class="mono">@narie_hq</b></a>
+   </div>
+   <div class="window">
+    <div class="frame" aria-hidden="true"></div>
+    <div class="arch film" id="film">
+     <div class="par" id="arch">
+      <video muted playsinline loop preload="none" data-mood="Morning mist" data-hd="https://videos.pexels.com/video-files/32332404/13791847_1920_1080_60fps.mp4" data-sd="https://videos.pexels.com/video-files/32332404/13791846_1280_720_60fps.mp4"></video>
+    <video muted playsinline loop preload="none" data-mood="Alpine wind" data-hd="https://videos.pexels.com/video-files/4763824/4763824-hd_1920_1080_24fps.mp4" data-sd="https://videos.pexels.com/video-files/4763824/4763824-hd_1280_720_24fps.mp4"></video>
+    <video muted playsinline loop preload="none" data-mood="Rising mist" data-hd="https://videos.pexels.com/video-files/2711140/2711140-hd_1920_1080_24fps.mp4" data-sd="https://videos.pexels.com/video-files/2711140/2711140-hd_1280_720_24fps.mp4"></video>
+    <video muted playsinline loop preload="none" data-mood="Golden hour" data-hd="https://videos.pexels.com/video-files/9488583/9488583-hd_1920_1080_24fps.mp4" data-sd="https://videos.pexels.com/video-files/9488583/9488583-hd_1280_720_24fps.mp4"></video>
+     </div>
+     <p class="mood"><span class="mono" id="moodNo">Scene 01</span><span class="it" id="moodTx">Morning mist</span></p>
+    </div>
+    <div class="stamp" aria-hidden="true">
+     <svg viewBox="0 0 100 100"><defs><path id="c" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text font-family="Geist Mono, monospace" font-size="8.2" letter-spacing="2.6" fill="#5d6876"><textPath href="#c">SOLID PERFUME · SCENTS OF NEW ZEALAND · </textPath></text></svg>
+     <b>N</b>
+    </div>
    </div>
   </div>
  </section>
