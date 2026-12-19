@@ -370,6 +370,21 @@ body{background:var(--bone);color:var(--ink)}
 h1,h2,h3,.display,.kh,blockquote,.lead{text-wrap:balance}
 p,li,.body,.d{text-wrap:pretty}
 body{word-break:keep-all;overflow-wrap:break-word}
+
+.manifesto{padding:170px 0 140px}
+.mf-label{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--coral-ink)}
+.mf-label::before,.mf-label::after{content:"";width:48px;height:1px;background:var(--coral);opacity:.6}
+.mani{font-size:clamp(26px,3.3vw,48px);line-height:1.75;letter-spacing:-.02em;max-width:none;margin:40px auto 0;color:var(--ink);text-wrap:balance}
+.mani .sc{color:var(--coral-ink);background:linear-gradient(transparent 92%,rgba(168,135,90,.45) 92%) no-repeat;background-size:100% 100%}
+.mf-index{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);max-width:980px;margin:84px auto 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mf-index li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 10px;text-align:center}
+.mf-index li+li{border-left:1px solid var(--line)}
+.mf-index .mono{font-size:10.5px;letter-spacing:.24em;color:var(--coral-ink)}
+.mf-index b{font-family:"EB Garamond",Georgia,serif;font-style:italic;font-weight:400;font-size:24px;color:var(--ink);letter-spacing:.01em}
+.mf-index small{font-size:12.5px;color:var(--soft)}
+.mani-foot{margin-top:40px;gap:0}
+.mani-foot span+span::before{content:"·";margin:0 16px;color:var(--coral)}
+@media (max-width:860px){.manifesto{padding:110px 0 90px}.mani br{display:none}.mf-index{grid-template-columns:1fr 1fr;margin-top:56px}.mf-index li:nth-child(3){border-left:0}.mf-index li:nth-child(n+3){border-top:1px solid var(--line)}.mani-foot span+span::before{margin:0 10px}}
 </style>
 </head>
 <body data-scene="1">
@@ -438,8 +453,14 @@ body{word-break:keep-all;overflow-wrap:break-word}
 
  <section class="manifesto topo" aria-label="Narié 이야기">
   <div class="wrap">
-   <span class="mono label rv">Made of a landscape</span>
-   <p class="mani rv">뉴질랜드의 <i class="obj" style="--c:#f0b8a4" title="P·01 Pasture Dawn"></i>새벽 초원과 <i class="obj" style="--c:#bccde1" title="P·02 Southern Alps"></i>설산의 바람, <i class="obj" style="--c:#8fa8c6" title="P·03 Lake Wakatipu"></i>호숫가의 숲과 <i class="obj" style="--c:#e8957a" title="P·04 Wildflower"></i>들꽃 언덕을 <i class="leaf" aria-hidden="true"></i>작은 틴 하나에 <em>담았습니다</em></p>
+   <span class="mono label rv mf-label">Made of a landscape</span>
+   <p class="mani rv">뉴질랜드의 <span class="sc">새벽 초원</span>과 <span class="sc">설산의 바람</span>, <br>호숫가의 <span class="sc">숲</span>과 <span class="sc">들꽃 언덕</span>을 <br>작은 틴 하나에 담았습니다</p>
+   <ol class="mf-index rv">
+    <li><span class="mono">P·01</span><b>Pasture Dawn</b><small>새벽 초원</small></li>
+    <li><span class="mono">P·02</span><b>Southern Alps</b><small>설산의 바람</small></li>
+    <li><span class="mono">P·03</span><b>Lake Wakatipu</b><small>호수와 숲</small></li>
+    <li><span class="mono">P·04</span><b>Wildflower</b><small>들꽃 언덕</small></li>
+   </ol>
    <div class="mani-foot mono rv"><span>Alcohol-free</span><span>Wax &amp; Oil</span><span>Refillable Tin</span><span>From New Zealand</span></div>
   </div>
  </section>
