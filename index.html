@@ -349,6 +349,22 @@ body{background:var(--bone);color:var(--ink)}
 .archhero .ig-cta{background:var(--ink)}
 
 @media (min-width:861px){.nav{display:grid!important;grid-template-columns:1fr auto 1fr}.nav>.logo{justify-self:start}.nav>ul{justify-self:center}.nav>.nav-r{justify-self:end}}
+
+.lc-head{max-width:620px;margin-bottom:56px}.lc-head .kh{margin:14px 0 18px}
+.lc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.lc{border:1px solid #3a4d66;border-radius:4px;padding:30px 28px 26px;display:flex;flex-direction:column;background:rgba(255,255,255,.02)}
+.lc-no{color:var(--coral-soft);font-size:11px;letter-spacing:.2em}
+.lc h3{font-family:var(--latin);font-weight:400;font-style:italic;font-size:40px;line-height:1;margin:14px 0 8px;color:#f4eee4}
+.lc-kind{font-size:13px;color:#aebaca}.lc-kind i{font-family:var(--latin);font-size:16px;color:#e3d6c0}
+.lc ul{list-style:none;margin:22px 0 18px;border-top:1px solid #3a4d66}
+.lc li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 0;border-bottom:1px solid #3a4d66}
+.lc li b{font-family:var(--latin);font-weight:400;font-size:19px;color:#f4eee4;white-space:nowrap}
+.lc li span{font-size:12.5px;color:#9fadbf;text-align:right}
+.lc li.sig b::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--coral);margin-left:8px;vertical-align:middle}
+.lc-when{margin-top:auto;font-size:10.5px;letter-spacing:.2em;color:var(--coral-soft);text-transform:uppercase}
+.lc-fine{margin-top:30px;font-size:10.5px;letter-spacing:.08em;color:#8d9bb0}
+@media (max-width:860px){.lc-grid{grid-template-columns:1fr}.lc h3{font-size:34px}.lc{padding:24px 22px}.lc li{flex-wrap:wrap}.lc li span{text-align:left}}
+@media (max-width:420px){.nav-r .ig-mini[href*="x.com"],.nav-r .ig-mini[href*="tiktok"]{display:none}}
 </style>
 </head>
 <body data-scene="1">
@@ -364,6 +380,7 @@ body{background:var(--bone);color:var(--ink)}
    <li><a href="#notes">Field Notes</a></li>
    <li><a href="#paysage">Paysage</a></li>
    <li><a href="#ritual">Ritual</a></li>
+   <li><a href="#maison">Collection</a></li>
   </ul>
   <div class="nav-r"><span class="mono loc">NZ <b class="nzt">--:--</b></span><a class="ig-mini" href="https://www.instagram.com/narie_hq/" target="_blank" rel="noopener" aria-label="Narié 인스타그램 @narie_hq (새 창)"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a><a class="ig-mini" href="https://x.com/narie_hq" target="_blank" rel="noopener" aria-label="Narié X @narie_hq (새 창)"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a class="ig-mini" href="https://www.tiktok.com/@maker131_hq" target="_blank" rel="noopener" aria-label="Narié TikTok (새 창)"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><button type="button" class="menu-btn mono" id="menuBtn" aria-expanded="false" aria-controls="mnav">Menu</button></div>
  </div>
@@ -372,6 +389,7 @@ body{background:var(--bone);color:var(--ink)}
   <a href="#notes">Field Notes <span>풍경 일기</span></a>
   <a href="#paysage">Paysage <span>네 개의 향</span></a>
   <a href="#ritual">Ritual <span>사용법</span></a>
+  <a href="#maison">Collection <span>세 개의 라인</span></a>
   <a class="ig" href="https://www.instagram.com/narie_hq/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg> @narie_hq <span>인스타그램에서 먼저 만나기</span></a>
   <a class="ig" href="https://x.com/narie_hq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> @narie_hq <span>X</span></a>
   <a class="ig" href="https://www.tiktok.com/@maker131_hq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg> TikTok <span>Narié</span></a>
@@ -530,26 +548,23 @@ body{background:var(--bone);color:var(--ink)}
  </section>
 
  <section id="maison" class="maison">
-  <div class="wrap maison-grid">
-   <div class="rv">
-    <span class="mono label">Next — Maison</span>
-    <h2 class="kh">머무는 공간에도<br>같은 풍경을</h2>
-    <p class="body">Paysage의 네 가지 향을 집 안으로 옮기는 홈 프래그런스 라인을 준비하고 있습니다.</p>
-    <span class="mono later">Coming later</span>
+  <div class="wrap">
+   <div class="lc-head rv">
+    <span class="mono label">La Collection — Three lines</span>
+    <h2 class="kh">손끝의 향에서<br>머무는 공간까지</h2>
+    <p class="body">네 개의 풍경, P·01부터 P·04까지를 세 가지 방식으로 담습니다. 몸에 지니는 고체 향수, 공간에 머무는 디퓨저, 그리고 오래 곁에 두는 시그니처 에디션.</p>
    </div>
-   <ul class="rv">
-    <li><strong>Reed Diffuser</strong><span>네 가지 풍경을 거실과 침실에</span></li>
-    <li><strong>Scented Stone</strong><span>향을 머금은 세라믹 오브제</span></li>
-    <li><strong>Wardrobe Sachet</strong><span>옷장과 서랍을 위한 향</span></li>
-    <li><strong>Discovery Set</strong><span>네 가지 풍경을 작게 담은 세트</span></li>
-   </ul>
+   <div class="lc-grid">
+<article class="lc rv"><span class="mono lc-no">I</span><h3>Paysage</h3><p class="lc-kind"><i>Parfum Solide</i> · 고체 향수</p><ul><li><b>Parfum Solide</b><span>12g · 리필형 틴</span></li><li><b>Recharge</b><span>12g · 리필 팬</span></li><li><b>Carnet de Paysage</b><span>4 × 3g · 네 풍경 디스커버리</span></li></ul><span class="mono lc-when">First · 2028</span></article><article class="lc rv"><span class="mono lc-no">II</span><h3>Maison</h3><p class="lc-kind"><i>Diffuseur &amp; Pierre</i> · 공간의 향</p><ul><li><b>Diffuseur</b><span>200ml · 유리 용기와 리드</span></li><li><b>Recharge</b><span>200ml · 리필</span></li><li><b>Pierre Parfumée</b><span>향을 머금은 세라믹 돌</span></li></ul><span class="mono lc-when">Next · 2028</span></article><article class="lc rv"><span class="mono lc-no">III</span><h3>Édition</h3><p class="lc-kind"><i>Signature</i> · 시그니처</p><ul><li class="sig"><b>Compact Or</b><span>각인 금속 콤팩트 · 평생 리필</span></li><li><b>Coffret Paysage</b><span>고체 향수 + 디퓨저 선물 상자</span></li></ul><span class="mono lc-when">Limited</span></article>
+   </div>
+   <p class="mono lc-fine">출시 준비 중인 계획입니다. 디퓨저·향 돌은 생활화학제품 안전기준 확인 후 출시합니다.</p>
   </div>
  </section>
 
  <div class="closing wrap topo">
   <h2 class="kh rv">당신의 하루에,<br>한 장면의 뉴질랜드를</h2>
   <p class="it rv">Pure essence, timeless landscapes</p>
-  <a class="soon rv" href="https://www.instagram.com/narie_hq/" target="_blank" rel="noopener"><i></i><span class="mono">Narié</span><span class="ks">출시 준비 중 · 인스타그램에서 소식 받기</span></a>
+  <a class="soon rv" href="https://www.instagram.com/narie_hq/" target="_blank" rel="noopener"><i></i><span class="mono">Narié</span><span class="ks">인스타그램에서 출시 소식 받기</span></a>
  </div>
 </main>
 
@@ -650,10 +665,12 @@ body{background:var(--bone);color:var(--ink)}
  function size(){var r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);lastIdx=-1}
  addEventListener('resize',size);size();
  function place(im){var W=cv.width,H=cv.height,iw=im.naturalWidth,ih=im.naturalHeight,wide=W/H>1.25,
-   L=wide?W*.3:0,RW=W-L,s=Math.max(RW/iw,H/ih),w=iw*s,h=ih*s;return[L+(RW-w)/2,(H-h)/2,w,h]}
+   L=wide?W*.3:0,RW=W-L,s=Math.max(RW/iw,H/ih),w=iw*s,h=ih*s;if(W/H<0.9){s=Math.max(W/iw*1.25,H/ih*.62);w=iw*s;h=ih*s;return[(W-w)/2,H*.56-h/2,w,h]}return[L+(RW-w)/2,(H-h)/2,w,h]}
+ var edg=null;function smp(im){edg=['#ece3db','#ebe4dc']}
+ function fit(r){var W=cv.width,H=cv.height;if(W/H>=0.9||!edg)return;var f=Math.min(90,r[3]*.18);if(r[1]>0){var gt=cx.createLinearGradient(0,r[1],0,r[1]+f);gt.addColorStop(0,edg[0]);gt.addColorStop(1,'rgba(236,227,219,0)');cx.fillStyle=gt;cx.fillRect(0,r[1],W,f)}var gb=cx.createLinearGradient(0,r[1]+r[3]-f,0,r[1]+r[3]);gb.addColorStop(0,'rgba(235,228,220,0)');gb.addColorStop(1,edg[1]);cx.fillStyle=gb;cx.fillRect(0,r[1]+r[3]-f,W,f)}
  function draw(i){var im=frames[i];if(!im||!im.naturalWidth){for(var k=1;k<N;k++){var a=frames[i-k],b=frames[i+k];if(a&&a.naturalWidth){im=a;break}if(b&&b.naturalWidth){im=b;break}}}if(!im||!im.naturalWidth)return;
-  cx.fillStyle='#efe7dc';cx.fillRect(0,0,cv.width,cv.height);var r=place(im);cx.drawImage(im,r[0],r[1],r[2],r[3]);
-  if(finA>0&&finIm.naturalWidth){cx.globalAlpha=finA;r=place(finIm);cx.drawImage(finIm,r[0],r[1],r[2],r[3]);cx.globalAlpha=1}}
+  if(!edg)smp(im);var r=place(im),W=cv.width,H=cv.height;if(W/H<0.9&&edg){cx.fillStyle=edg[0];cx.fillRect(0,0,W,Math.max(0,r[1])+2);cx.fillStyle=edg[1];cx.fillRect(0,r[1]+r[3]-2,W,H)}else{cx.fillStyle='#efe7dc';cx.fillRect(0,0,W,H)}cx.drawImage(im,r[0],r[1],r[2],r[3]);
+  if(finA>0&&finIm.naturalWidth){cx.globalAlpha=finA;r=place(finIm);cx.drawImage(finIm,r[0],r[1],r[2],r[3]);cx.globalAlpha=1}fit(r)}
  function load(){if(started)return;started=true;
   var order=[0,N-1];for(var step=16;step>=1;step=step/2|0){for(var i=0;i<N;i+=step)if(order.indexOf(i)<0)order.push(i);if(step===1)break}
   order.forEach(function(i){var im=new Image();im.decoding='async';im.onload=function(){loaded++;$('mkLoad').textContent='Loading '+Math.round(loaded/N*100)+'%';if(loaded===N)$('mkLoad').style.opacity=0;lastIdx=-1};
