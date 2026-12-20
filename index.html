@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://narieofficial.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Narié 블루 틴 고체 향수 — 뉴질랜드의 한 장면을, 손바닥 위에">
+<meta property="og:image:alt" content="Narié Paysage 고체 향수 틴 네 가지 — 뉴질랜드의 한 장면을, 손바닥 위에 (출시 전 이미지 가안)">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://narieofficial.com/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -175,6 +175,9 @@ p.body{color:var(--soft);max-width:30em}
 .col-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:64px}
 .tins{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
 .tin-card{text-align:center}
+.tin-ph{margin:0 0 26px;border-radius:20px;overflow:hidden;aspect-ratio:1/1;box-shadow:0 22px 40px -26px rgba(31,29,26,.35)}
+.tin-ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.tin-card:hover .tin-ph img{transform:scale(1.04)}
 .tin{width:78%;aspect-ratio:1;margin:0 auto 28px;border-radius:50%;position:relative;transition:transform .8s cubic-bezier(.2,.7,.2,1);
 background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),transparent 42%),radial-gradient(circle at 50% 50%,var(--c) 0 62%,rgba(0,0,0,.14) 63% 65%,var(--c) 66%);
 box-shadow:0 22px 40px -18px rgba(31,29,26,.35),inset 0 -8px 16px rgba(0,0,0,.12)}
@@ -209,6 +212,8 @@ box-shadow:0 22px 40px -18px rgba(31,29,26,.35),inset 0 -8px 16px rgba(0,0,0,.12
 .closing{text-align:center;padding:150px 0 130px}
 .closing h2{font-size:clamp(30px,4vw,52px);margin-bottom:14px}
 .closing .it{font-size:24px;color:var(--soft)}
+.closing.wrap{padding-top:150px;padding-bottom:130px}
+@media (max-width:600px){.closing.wrap{padding-top:104px;padding-bottom:96px}.closing .it{font-size:20px}}
 .soon{display:inline-flex;align-items:center;gap:12px;margin-top:44px;padding:14px 26px;border:1px solid var(--ink);border-radius:999px;background:var(--paper)}
 .soon i{width:7px;height:7px;border-radius:50%;background:var(--coral);animation:blink 2.4s ease-in-out infinite}
 .soon .ks{font-size:14px;letter-spacing:.02em}
@@ -232,15 +237,18 @@ footer a{border-bottom:1px solid var(--line)}
  .scenes{margin-top:26px}
  section{padding:96px 0}
  .story-top,.maison-grid{grid-template-columns:1fr;gap:32px}
- .col-head{flex-direction:column;align-items:flex-start}
+ .col-head{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:44px}
  .steps{grid-template-columns:1fr;gap:40px}
 }
-@media (max-width:540px){.notes{grid-template-columns:1fr}.tins{grid-template-columns:1fr 1fr;gap:28px 16px}.tin-card h3{font-size:22px}.scenes .t{font-size:22px}}
+@media (max-width:540px){.notes{grid-template-columns:1fr}.tins{grid-template-columns:1fr 1fr;gap:28px 16px}.tin-card h3{font-size:22px}.tin-card .mono{letter-spacing:.04em;font-size:10.5px}.scenes .t{font-size:22px}}
 
 /* opening the tin — photoreal frames scrubbed by scroll */
 .make{height:620vh;position:relative;background:#efe8dc}
 .make .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .make canvas,.make .fin{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mk-ph{position:absolute;top:0;bottom:0;right:0;left:28%;overflow:hidden;background:#ece3d6}
+.mk-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%;transform-origin:49% 58%;opacity:0;transition:opacity .9s ease;will-change:transform}
+.mk-ph img.on{opacity:1}
 .make .fin{object-fit:cover;opacity:0;transition:opacity .9s ease;pointer-events:none}
 .make .fin.on{opacity:1}
 .make .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#efe7dc 0,#efe7dc 28%,rgba(239,231,220,0) 42%)}
@@ -272,6 +280,7 @@ footer a{border-bottom:1px solid var(--line)}
 .make.noimg{height:auto}.make.noimg .sticky{position:relative;height:auto;padding:96px 0}.make.noimg canvas,.make.noimg .mk-meter,.make.noimg .shade,.make.noimg .fin,.make.noimg .mk-load{display:none}.make.noimg .mk-panel{position:relative;transform:none;top:0;width:auto;max-width:520px;margin:0 32px}.make.noimg .mk-steps small{max-height:80px}.make.noimg .mk-card{position:relative;opacity:1;transform:none;right:auto;top:auto;margin:32px;pointer-events:auto}
 @media (max-width:860px){
  .make .shade{background:linear-gradient(180deg,rgba(239,232,220,.9) 0,rgba(239,232,220,0) 34%)}
+ .mk-ph{left:0}
  .mk-panel{left:18px;right:18px;top:78px;transform:none;width:auto;background:rgba(244,239,229,.9);padding:12px 14px;border-radius:6px}
  .mk-panel h2,.mk-panel>p,.mk-panel .label{display:none}
  .mk-steps{border:0}.mk-steps li{display:none;border:0;padding:0}.mk-steps li.on{display:grid}
@@ -355,7 +364,7 @@ body{background:var(--bone);color:var(--ink)}
 
 .lc-head{max-width:620px;margin-bottom:56px}.lc-head .kh{margin:14px 0 18px}
 .lc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.lc{border:1px solid #3a4d66;border-radius:4px;padding:30px 28px 26px;display:flex;flex-direction:column;background:rgba(255,255,255,.02)}
+.lc{--pt:30px;--px:28px;border:1px solid #3a4d66;border-radius:4px;padding:var(--pt) var(--px) 26px;display:flex;flex-direction:column;background:rgba(255,255,255,.02)}
 .lc-no{color:var(--coral-soft);font-size:11px;letter-spacing:.2em}
 .lc h3{font-family:var(--latin);font-weight:400;font-style:italic;font-size:40px;line-height:1;margin:14px 0 8px;color:#f4eee4}
 .lc-kind{font-size:13px;color:#aebaca}.lc-kind i{font-family:var(--latin);font-size:16px;color:#e3d6c0}
@@ -366,7 +375,7 @@ body{background:var(--bone);color:var(--ink)}
 .lc li.sig b::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--coral);margin-left:8px;vertical-align:middle}
 .lc-when{margin-top:auto;font-size:10.5px;letter-spacing:.2em;color:var(--coral-soft);text-transform:uppercase}
 .lc-fine{margin-top:30px;font-size:10.5px;letter-spacing:.08em;color:#8d9bb0}
-@media (max-width:860px){.lc-grid{grid-template-columns:1fr}.lc h3{font-size:34px}.lc{padding:24px 22px}.lc li{flex-wrap:wrap}.lc li span{text-align:left}}
+@media (max-width:860px){.lc-grid{grid-template-columns:1fr}.lc h3{font-size:34px}.lc{--pt:24px;--px:22px}.lc li{flex-wrap:wrap}.lc li span{text-align:left}}
 @media (max-width:420px){.nav-r .ig-mini[href*="x.com"],.nav-r .ig-mini[href*="tiktok"]{display:none}}
 
 /* typography: natural line breaks */
@@ -389,14 +398,10 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .mani-foot span+span::before{content:"·";margin:0 16px;color:var(--coral)}
 @media (max-width:860px){.manifesto{padding:110px 0 90px}.mani br{display:none}.mf-index{grid-template-columns:1fr 1fr;margin-top:56px}.mf-index li:nth-child(3){border-left:0}.mf-index li:nth-child(n+3){border-top:1px solid var(--line)}.mani-foot span+span::before{margin:0 10px}}
 
-.lc-ph{margin:-30px -28px 24px;aspect-ratio:4/3;overflow:hidden;border-radius:4px 4px 0 0;background:#2a3a50}
+.lc-ph{margin:calc(-1*var(--pt)) calc(-1*var(--px)) 24px;aspect-ratio:4/3;overflow:hidden;border-radius:4px 4px 0 0;background:#2a3a50}
 .lc-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .lc:hover .lc-ph img{transform:scale(1.035)}
 
-.tins-ph{margin:0 0 44px;border-radius:6px;overflow:hidden;aspect-ratio:16/8;background:#e9e1d3}
-.tins-ph img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;display:block}
-.tin-card .tin{width:34%;margin-bottom:18px}
-@media (max-width:860px){.tins-ph{aspect-ratio:4/3;margin-bottom:28px}.tins-ph img{object-position:66% 50%}}
 </style>
 </head>
 <body data-scene="1">
@@ -448,10 +453,10 @@ body{word-break:keep-all;overflow-wrap:break-word}
     <div class="frame" aria-hidden="true"></div>
     <div class="arch film" id="film">
      <div class="par" id="arch">
-      <img data-mood="Pasture dawn" src="img/land1.jpg" alt="" width="1200" height="1502">
-    <img data-mood="Alpine wind" data-src="img/land2.jpg" alt="" width="1200" height="1502">
-    <img data-mood="Rising mist" data-src="img/land3.jpg" alt="" width="1200" height="1502">
-    <img data-mood="Golden hour" data-src="img/land4.jpg" alt="" width="1200" height="1502">
+            <video muted playsinline loop preload="none" data-mood="Pasture dawn" poster="img/land1.jpg" data-hd="https://videos.pexels.com/video-files/32332404/13791847_1920_1080_60fps.mp4" data-sd="https://videos.pexels.com/video-files/32332404/13791846_1280_720_60fps.mp4"></video>
+      <video muted playsinline loop preload="none" data-mood="Alpine wind" poster="img/land2.jpg" data-hd="https://videos.pexels.com/video-files/4763824/4763824-hd_1920_1080_24fps.mp4" data-sd="https://videos.pexels.com/video-files/4763824/4763824-hd_1280_720_24fps.mp4"></video>
+      <video muted playsinline loop preload="none" data-mood="Rising mist" poster="img/land3.jpg" data-hd="https://videos.pexels.com/video-files/2711140/2711140-hd_1920_1080_24fps.mp4" data-sd="https://videos.pexels.com/video-files/2711140/2711140-hd_1280_720_24fps.mp4"></video>
+      <video muted playsinline loop preload="none" data-mood="Golden hour" poster="img/land4.jpg" data-hd="https://videos.pexels.com/video-files/9488583/9488583-hd_1920_1080_24fps.mp4" data-sd="https://videos.pexels.com/video-files/9488583/9488583-hd_1280_720_24fps.mp4"></video>
      </div>
      <p class="mood"><span class="mono" id="moodNo">Scene 01</span><span class="it" id="moodTx">Morning mist</span></p>
     </div>
@@ -484,7 +489,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
 
  <div class="make" id="make">
   <div class="sticky">
-   <canvas id="mkcv" role="img" aria-label="Narié 블루 틴의 뚜껑이 열리고, 크림 같은 고체 향 위에 손끝으로 쓸어 담은 자국이 남는 장면"></canvas>
+   <div class="mk-ph" id="mkPh" role="img" aria-label="Narié Paysage 고체 향수 틴을 열고, 크림 같은 고체 향에 손끝 자국이 남은 모습으로 다가가는 장면 (출시 전 AI 이미지 가안)"><img src="img/tin1.jpg" alt="" class="on"><img src="img/tin2.jpg" alt="" loading="lazy"><img src="img/tin3.jpg" alt="" loading="lazy"><img src="img/tin4.jpg" alt="" loading="lazy"></div>
    <div class="shade"></div>
    <div class="mk-panel">
     <span class="mono label">The first touch</span>
@@ -506,7 +511,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
      <button type="button" data-i="0" aria-pressed="true" style="--w:#e0c99a"><i></i>P·01</button><button type="button" data-i="1" aria-pressed="false" style="--w:#cfd8d6"><i></i>P·02</button><button type="button" data-i="2" aria-pressed="false" style="--w:#c3d1bd"><i></i>P·03</button><button type="button" data-i="3" aria-pressed="false" style="--w:#e9c29c"><i></i>P·04</button>
     </div>
     <a class="soon2" href="https://www.instagram.com/narie_hq/" target="_blank" rel="noopener"><i></i>출시 소식 받기 · @narie_hq</a>
-    <p class="tiny">출시 준비 중 · 제품 이미지는 출시 전 렌더링입니다</p>
+    <p class="tiny">출시 준비 중 · 제품 이미지는 출시 전 AI 이미지 가안입니다</p>
    </div>
    <span class="mono mk-load" id="mkLoad">Loading 0%</span>
    <div class="mk-meter" aria-hidden="true"><i id="mkMeter"></i></div>
@@ -561,12 +566,11 @@ body{word-break:keep-all;overflow-wrap:break-word}
     </div>
     <p class="body rv">주머니에 들어가는 작은 금속 틴에 담은 고체 향수. 다 쓰면 리필로 다시 채워, 오래 곁에 둘 수 있도록 준비하고 있습니다.</p>
    </div>
-   <figure class="tins-ph rv"><img src="img/tins4.jpg" alt="Narié Paysage 고체 향수 틴 네 가지 — P·01 건초 골드, P·02 실버그레이, P·03 세이지, P·04 살구 샌드 (출시 전 이미지 가안)" width="1600" height="900" loading="lazy"></figure>
    <div class="tins">
-    <div class="tin-card rv"><div class="tin" style="--c:#d8c7a3"><span>Narié</span><small>P·01</small></div><h3>Pasture Dawn</h3><p class="ko">새벽 초원 · 고체 향수</p><p class="mono">Hay · Musk · Wood</p></div>
-    <div class="tin-card rv"><div class="tin" style="--c:#c3cbcd"><span>Narié</span><small>P·02</small></div><h3>Southern Alps</h3><p class="ko">설산의 바람 · 고체 향수</p><p class="mono">Herbs · Cedar · Mineral</p></div>
-    <div class="tin-card rv"><div class="tin" style="--c:#aebfb2"><span>Narié</span><small>P·03</small></div><h3>Lake Wakatipu</h3><p class="ko">호수와 숲 · 고체 향수</p><p class="mono">Fern · Leaf · Moss</p></div>
-    <div class="tin-card rv"><div class="tin" style="--c:#dcb796"><span>Narié</span><small>P·04</small></div><h3>Wildflower</h3><p class="ko">들꽃 언덕 · 고체 향수</p><p class="mono">Honey · Flower · Citrus</p></div>
+    <div class="tin-card rv"><figure class="tin-ph"><img src="img/tin1.jpg" alt="Narié P·01 Pasture Dawn 건초 골드 고체 향수 틴 (출시 전 AI 이미지 가안)" width="800" height="800" loading="lazy"></figure><h3>Pasture Dawn</h3><p class="ko">새벽 초원 · 고체 향수</p><p class="mono">Hay · Musk · Wood</p></div>
+    <div class="tin-card rv"><figure class="tin-ph"><img src="img/tin2.jpg" alt="Narié P·02 Southern Alps 실버그레이 고체 향수 틴 (출시 전 AI 이미지 가안)" width="800" height="800" loading="lazy"></figure><h3>Southern Alps</h3><p class="ko">설산의 바람 · 고체 향수</p><p class="mono">Herbs · Cedar · Mineral</p></div>
+    <div class="tin-card rv"><figure class="tin-ph"><img src="img/tin3.jpg" alt="Narié P·03 Lake Wakatipu 세이지 고체 향수 틴 (출시 전 AI 이미지 가안)" width="800" height="800" loading="lazy"></figure><h3>Lake Wakatipu</h3><p class="ko">호수와 숲 · 고체 향수</p><p class="mono">Fern · Leaf · Moss</p></div>
+    <div class="tin-card rv"><figure class="tin-ph"><img src="img/tin4.jpg" alt="Narié P·04 Wildflower 살구 샌드 고체 향수 틴 (출시 전 AI 이미지 가안)" width="800" height="800" loading="lazy"></figure><h3>Wildflower</h3><p class="ko">들꽃 언덕 · 고체 향수</p><p class="mono">Honey · Flower · Citrus</p></div>
    </div>
   </div>
  </section>
@@ -650,34 +654,35 @@ body{word-break:keep-all;overflow-wrap:break-word}
   stage.addEventListener('pointerleave',function(){par.style.setProperty('--mx',0);par.style.setProperty('--my',0)})}
 
  var HOLD=10000,FADE=2600,big=window.matchMedia('(min-width:900px)').matches,
-     vids=[].slice.call(document.querySelectorAll('#arch img')),
+     vids=[].slice.call(document.querySelectorAll('#arch video')),
      btns=[].slice.call(document.querySelectorAll('#scenes button')),
      moodNo=document.getElementById('moodNo'),moodTx=document.getElementById('moodTx'),
      cur=-1,timer=null,auto=true,failed=false,flip=false;
  document.documentElement.style.setProperty('--hold',HOLD/1000+'s');
  document.documentElement.style.setProperty('--kb',(HOLD+FADE*2)/1000+'s');
- function src(v){if(!v.getAttribute('src')&&v.dataset.src){v.src=v.dataset.src}}
+ function src(v){if(!failed&&!v.getAttribute('src')){v.src=big?v.dataset.hd:v.dataset.sd;v.preload='auto';v.load()}}
  /* fade only after the new film is really playing: no blank frame, no frozen first frame */
  function whenPlaying(v,cb){var done=false;function go(){if(done)return;done=true;clearTimeout(t);cb()}
-  var t=setTimeout(go,3000);if(v.complete&&v.naturalWidth){go()}else{v.addEventListener('load',go,{once:true})}}
+  v.removeEventListener('playing',go);var t=setTimeout(go,3000);if(failed||(!v.paused&&v.readyState>=3)){go()}else{v.addEventListener('playing',go)}}
  function show(i){
   if(i===cur)return;var prev=vids[cur],v=vids[i];cur=i;
   document.body.dataset.scene=i+1;
   btns.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});
   moodNo.textContent='Scene 0'+(i+1);moodTx.textContent=v.dataset.mood;
-  if(!failed){
+  {
    src(v);v.classList.remove('on','top','kb-a','kb-b');
+   if(!failed){try{v.currentTime=0}catch(e){}var p=v.play();if(p&&p.catch)p.catch(function(){})}
    whenPlaying(v,function(){
     if(vids[cur]!==v)return;
     vids.forEach(function(o){o.classList.remove('top')});
     flip=!flip;void v.offsetWidth;
     v.classList.add('top',flip?'kb-a':'kb-b','on');
-    if(prev){setTimeout(function(){if(vids[cur]!==prev){prev.classList.remove('on','kb-a','kb-b')}},FADE+200)}
+    if(prev){setTimeout(function(){if(vids[cur]!==prev){prev.classList.remove('on','kb-a','kb-b');try{prev.pause()}catch(e){}}},FADE+200)}
    });
    src(vids[(i+1)%vids.length]);}
   clearTimeout(timer);if(auto)timer=setTimeout(function(){show((cur+1)%vids.length)},HOLD);
  }
- 
+ vids.forEach(function(v){v.addEventListener('error',function(){failed=true},{once:true})});
  btns.forEach(function(b){b.addEventListener('click',function(){auto=false;stage.classList.add('paused');show(+b.dataset.i)})});
  show(now.part.i);
 
@@ -686,42 +691,28 @@ body{word-break:keep-all;overflow-wrap:break-word}
 })();
 </script>
 <script>
-/* opening the tin — 64 rendered frames, scrubbed by scroll; finals per scent */
+/* opening the tin — real tin photos, slow scroll-driven approach; picker switches scent */
 (function(){
  var make=document.getElementById('make');if(!make)return;
- var N=64,BASE='tin/',frames=new Array(N),loaded=0,started=false,finIm=new Image(),finA=0;
  var SC=[{name:'Pasture Dawn',ko:'새벽 초원',notes:'Hay · White Musk · Soft Wood'},{name:'Southern Alps',ko:'설산의 바람',notes:'Cool Herbs · Cedarwood · Mineral'},{name:'Lake Wakatipu',ko:'호수와 숲',notes:'Fern · Green Leaf · Moss'},{name:'Wildflower',ko:'들꽃 언덕',notes:'Mānuka Honey · Wildflower · Citrus'}];
- var $=function(id){return document.getElementById(id)},cv=$('mkcv'),cx=cv.getContext('2d'),card=$('mkCard');
+ var $=function(id){return document.getElementById(id)},card=$('mkCard'),ims=[].slice.call(document.querySelectorAll('#mkPh img'));
  var steps=[].slice.call(document.querySelectorAll('#mkSteps li')),pk=[].slice.call(document.querySelectorAll('#mkPick button'));
- var WIN=[0,.24,.45,.64,1.01],scent=0,picked=false,lastIdx=-1,P=0,Pd=0;
+ var WIN=[0,.24,.45,.64,1.01],P=0,Pd=0,red=matchMedia('(prefers-reduced-motion: reduce)').matches;
  function clamp(x){return Math.max(0,Math.min(1,x))}
- function setScent(i,user){scent=i;if(user)picked=true;pk.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});var s=SC[i];
+ function setScent(i){pk.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});var s=SC[i];
   $('mkNo').textContent='P·0'+(i+1)+' · Paysage';$('mkName').textContent=s.name;$('mkKo').textContent=s.ko+' · 고체 향수';$('mkNotes').textContent=s.notes;
-  finIm.src=BASE+'fin_p'+(i+1)+'.jpg';finIm.onload=function(){lastIdx=-1};finA=0}
- pk.forEach(function(b){b.addEventListener('click',function(){setScent(+b.dataset.i,true)})});
+  ims.forEach(function(im,j){im.classList.toggle('on',j===i)})}
+ pk.forEach(function(b){b.addEventListener('click',function(){setScent(+b.dataset.i)})});
  [].slice.call(document.querySelectorAll('#scenes button')).forEach(function(b){b.addEventListener('click',function(){setScent(+b.dataset.i)})});
  setScent(window.__nzScene||0);
- function size(){var r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);lastIdx=-1}
- addEventListener('resize',size);size();
- function place(im){var W=cv.width,H=cv.height,iw=im.naturalWidth,ih=im.naturalHeight,wide=W/H>1.25,
-   L=wide?W*.3:0,RW=W-L,s=Math.max(RW/iw,H/ih),w=iw*s,h=ih*s;if(W/H<0.9){s=Math.max(W/iw*1.25,H/ih*.62);w=iw*s;h=ih*s;return[(W-w)/2,H*.56-h/2,w,h]}return[L+(RW-w)/2,(H-h)/2,w,h]}
- var edg=null;function smp(im){edg=['#ece3db','#ebe4dc']}
- function fit(r){var W=cv.width,H=cv.height;if(W/H>=0.9||!edg)return;var f=Math.min(90,r[3]*.18);if(r[1]>0){var gt=cx.createLinearGradient(0,r[1],0,r[1]+f);gt.addColorStop(0,edg[0]);gt.addColorStop(1,'rgba(236,227,219,0)');cx.fillStyle=gt;cx.fillRect(0,r[1],W,f)}var gb=cx.createLinearGradient(0,r[1]+r[3]-f,0,r[1]+r[3]);gb.addColorStop(0,'rgba(235,228,220,0)');gb.addColorStop(1,edg[1]);cx.fillStyle=gb;cx.fillRect(0,r[1]+r[3]-f,W,f)}
- function draw(i){var im=frames[i];if(!im||!im.naturalWidth){for(var k=1;k<N;k++){var a=frames[i-k],b=frames[i+k];if(a&&a.naturalWidth){im=a;break}if(b&&b.naturalWidth){im=b;break}}}if(!im||!im.naturalWidth)return;
-  if(!edg)smp(im);var r=place(im),W=cv.width,H=cv.height;if(W/H<0.9&&edg){cx.fillStyle=edg[0];cx.fillRect(0,0,W,Math.max(0,r[1])+2);cx.fillStyle=edg[1];cx.fillRect(0,r[1]+r[3]-2,W,H)}else{cx.fillStyle='#efe7dc';cx.fillRect(0,0,W,H)}cx.drawImage(im,r[0],r[1],r[2],r[3]);
-  if(finA>0&&finIm.naturalWidth){cx.globalAlpha=finA;r=place(finIm);cx.drawImage(finIm,r[0],r[1],r[2],r[3]);cx.globalAlpha=1}fit(r)}
- function load(){if(started)return;started=true;
-  var order=[0,N-1];for(var step=16;step>=1;step=step/2|0){for(var i=0;i<N;i+=step)if(order.indexOf(i)<0)order.push(i);if(step===1)break}
-  order.forEach(function(i){var im=new Image();im.decoding='async';im.onload=function(){loaded++;$('mkLoad').textContent='Loading '+Math.round(loaded/N*100)+'%';if(loaded===N)$('mkLoad').style.opacity=0;lastIdx=-1};
-   im.onerror=function(){if(i===0)make.classList.add('noimg')};im.src=BASE+String(i+1).padStart(3,'0')+'.jpg';frames[i]=im})}
- new IntersectionObserver(function(es){if(es[0].isIntersecting)load()},{rootMargin:'1400px 0px'}).observe(make);
+ var ld=$('mkLoad');if(ld)ld.style.display='none';
  function progress(){var r=make.getBoundingClientRect(),span=r.height-innerHeight;return clamp(-r.top/Math.max(1,span))}
- function loop(){P=progress();Pd+=(P-Pd)*.18;if(Math.abs(P-Pd)<.0004)Pd=P;
-  var end=Pd>.965,ta=end?1:0;if(Math.abs(finA-ta)>.01){finA+=(ta-finA)*.12;lastIdx=-1}else finA=ta;
-  var idx=Math.round(Pd*(N-1));if(idx!==lastIdx){draw(idx);lastIdx=idx}
-  var k=-1;for(var i=0;i<4;i++)if(Pd>=WIN[i]&&Pd<WIN[i+1])k=i;steps.forEach(function(li,i){li.classList.toggle('on',i===k)});
-  $('mkMeter').style.width=(Pd*100).toFixed(1)+'%';
-  card.classList.toggle('on',end);
+ function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+ function loop(){P=progress();Pd+=(P-Pd)*.14;if(Math.abs(P-Pd)<.0004)Pd=P;
+  var z=red?0:ease(clamp(Pd/.9)),sc=1+z*.45;
+  ims.forEach(function(im){im.style.transform='scale('+sc.toFixed(4)+')'});
+  var end=Pd>.94,k=-1;for(var i=0;i<4;i++)if(Pd>=WIN[i]&&Pd<WIN[i+1])k=i;steps.forEach(function(li,i){li.classList.toggle('on',i===k)});
+  $('mkMeter').style.width=(Pd*100).toFixed(1)+'%';card.classList.toggle('on',end);
   requestAnimationFrame(loop)}
  requestAnimationFrame(loop);
 })();
