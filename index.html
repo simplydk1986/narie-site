@@ -247,7 +247,7 @@ footer a{border-bottom:1px solid var(--line)}
 .make .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .make canvas,.make .fin{position:absolute;inset:0;width:100%;height:100%;display:block}
 .mk-ph{position:absolute;top:0;bottom:0;right:0;left:28%;overflow:hidden;background:#ece3d6}
-.mk-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%;transform-origin:49% 58%;opacity:0;transition:opacity .9s ease;will-change:transform}
+.mk-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%;opacity:0;transition:opacity 1.2s ease,transform .6s linear;will-change:transform}
 .mk-ph img.on{opacity:1}
 .make .fin{object-fit:cover;opacity:0;transition:opacity .9s ease;pointer-events:none}
 .make .fin.on{opacity:1}
@@ -489,7 +489,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
 
  <div class="make" id="make">
   <div class="sticky">
-   <div class="mk-ph" id="mkPh" role="img" aria-label="Narié Paysage 고체 향수 틴을 열고, 크림 같은 고체 향에 손끝 자국이 남은 모습으로 다가가는 장면 (출시 전 AI 이미지 가안)"><img src="img/tin1.jpg" alt="" class="on"><img src="img/tin2.jpg" alt="" loading="lazy"><img src="img/tin3.jpg" alt="" loading="lazy"><img src="img/tin4.jpg" alt="" loading="lazy"></div>
+   <div class="mk-ph" id="mkPh" role="img" aria-label="손바닥 위의 작은 틴, 뚜껑을 여는 손끝, 고체 향의 질감, 귀 뒤에 향을 바르는 순간으로 이어지는 네 장면 (출시 전 AI 이미지 가안)"><img src="img/ft1.jpg" alt="" class="on"><img src="img/ft2.jpg" alt="" loading="lazy"><img src="img/ft3.jpg" alt="" loading="lazy"><img src="img/ft4.jpg" alt="" loading="lazy"></div>
    <div class="shade"></div>
    <div class="mk-panel">
     <span class="mono label">The first touch</span>
@@ -583,7 +583,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
     <h2 class="kh">뿌리지 않고,<br>손끝으로 남기는 향</h2>
     <p class="body">가까이 다가온 사람만 알아챌 만큼. 고체 향은 체온에 천천히 녹으며 은은하게 퍼집니다.</p>
    </div>
-   <figure class="rit-ph rv"><img src="img/p01.jpg" alt="뚜껑을 연 Narié Paysage P·01 고체 향수 틴 (출시 전 AI 이미지 가안)" width="960" height="960" loading="lazy"></figure>
+   <figure class="rit-ph rv"><img src="img/rit.jpg" alt="손끝으로 고체 향을 손목 안쪽에 바르는 모습 (출시 전 AI 이미지 가안)" width="960" height="960" loading="lazy"></figure>
    </div>
    <div class="steps">
     <div class="rv"><span class="rn">i</span><b>열기</b><p>틴을 열고 손끝으로 향을 가볍게 한 번 쓸어 담습니다.</p></div>
@@ -701,7 +701,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
  function clamp(x){return Math.max(0,Math.min(1,x))}
  function setScent(i){pk.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});var s=SC[i];
   $('mkNo').textContent='P·0'+(i+1)+' · Paysage';$('mkName').textContent=s.name;$('mkKo').textContent=s.ko+' · 고체 향수';$('mkNotes').textContent=s.notes;
-  ims.forEach(function(im,j){im.classList.toggle('on',j===i)})}
+}
  pk.forEach(function(b){b.addEventListener('click',function(){setScent(+b.dataset.i)})});
  [].slice.call(document.querySelectorAll('#scenes button')).forEach(function(b){b.addEventListener('click',function(){setScent(+b.dataset.i)})});
  setScent(window.__nzScene||0);
@@ -709,9 +709,9 @@ body{word-break:keep-all;overflow-wrap:break-word}
  function progress(){var r=make.getBoundingClientRect(),span=r.height-innerHeight;return clamp(-r.top/Math.max(1,span))}
  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
  function loop(){P=progress();Pd+=(P-Pd)*.14;if(Math.abs(P-Pd)<.0004)Pd=P;
-  var z=red?0:ease(clamp(Pd/.9)),sc=1+z*.45;
-  ims.forEach(function(im){im.style.transform='scale('+sc.toFixed(4)+')'});
-  var end=Pd>.94,k=-1;for(var i=0;i<4;i++)if(Pd>=WIN[i]&&Pd<WIN[i+1])k=i;steps.forEach(function(li,i){li.classList.toggle('on',i===k)});
+  var end=Pd>.94,k=-1;for(var i=0;i<4;i++)if(Pd>=WIN[i]&&Pd<WIN[i+1])k=i;
+  var ci=k<0?3:k,lp=k<0?1:clamp((Pd-WIN[k])/(WIN[k+1]-WIN[k]));
+  ims.forEach(function(im,j){im.classList.toggle('on',j===ci);if(j===ci&&!red)im.style.transform='scale('+(1.08-lp*.06).toFixed(4)+') translate3d(0,'+((lp-.5)*-1.2).toFixed(2)+'%,0)'});steps.forEach(function(li,i){li.classList.toggle('on',i===k)});
   $('mkMeter').style.width=(Pd*100).toFixed(1)+'%';card.classList.toggle('on',end);
   requestAnimationFrame(loop)}
  requestAnimationFrame(loop);
