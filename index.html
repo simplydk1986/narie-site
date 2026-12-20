@@ -186,6 +186,10 @@ box-shadow:0 22px 40px -18px rgba(31,29,26,.35),inset 0 -8px 16px rgba(0,0,0,.12
 .tin-card .mono{color:var(--coral-ink);font-size:11px;font-weight:500}
 
 /* ritual */
+.rit-top{display:grid;grid-template-columns:1fr minmax(0,440px);gap:72px;align-items:center}
+.rit-ph{margin:0;border-radius:24px;overflow:hidden}
+.rit-ph img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+@media (max-width:820px){.rit-top{grid-template-columns:1fr;gap:40px}}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:64px}
 .steps .rn{font-family:var(--latin);font-style:italic;font-size:56px;line-height:1;color:var(--coral-ink)}
 .steps b{display:block;font-family:var(--kserif);font-weight:400;font-size:21px;margin:18px 0 8px}
@@ -569,10 +573,13 @@ body{word-break:keep-all;overflow-wrap:break-word}
 
  <section id="ritual">
   <div class="wrap">
+   <div class="rit-top">
    <div class="rv">
     <span class="mono label">The Ritual</span>
     <h2 class="kh">뿌리지 않고,<br>손끝으로 남기는 향</h2>
     <p class="body">가까이 다가온 사람만 알아챌 만큼. 고체 향은 체온에 천천히 녹으며 은은하게 퍼집니다.</p>
+   </div>
+   <figure class="rit-ph rv"><img src="img/p01.jpg" alt="뚜껑을 연 Narié Paysage P·01 고체 향수 틴 (출시 전 AI 이미지 가안)" width="960" height="960" loading="lazy"></figure>
    </div>
    <div class="steps">
     <div class="rv"><span class="rn">i</span><b>열기</b><p>틴을 열고 손끝으로 향을 가볍게 한 번 쓸어 담습니다.</p></div>
