@@ -685,7 +685,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
   try{var f=new Intl.DateTimeFormat('en-GB',{timeZone:'Pacific/Auckland',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(d);
    f.forEach(function(p){if(p.type==='hour')hh=+p.value%24;if(p.type==='minute')mm=+p.value});txt=(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm}catch(e){}
   var h=hh<5?hh+24:hh,part=PARTS[4];PARTS.forEach(function(p){if(h>=p.h[0]&&h<p.h[1])part=p});return{txt:txt,part:part}}
- var now=nz();window.__nzScene=now.part.i;
+ var now=nz();window.__nzScene=0; /* always open on P·01 Pasture Dawn (DK 12/21) */
  function tick(){var n=nz();[].forEach.call(document.querySelectorAll('.nzt'),function(el){el.textContent=n.txt});
   var w=document.getElementById('nzNow');if(w)w.innerHTML='지금 뉴질랜드는 <b>'+n.part.ko+'</b>입니다'}
  tick();setInterval(tick,15000);
@@ -736,7 +736,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
  }
  vids.forEach(function(v){v.addEventListener('error',function(){failed=true},{once:true})});
  btns.forEach(function(b){b.addEventListener('click',function(){auto=false;stage.classList.add('paused');show(+b.dataset.i)})});
- show(now.part.i);
+ show(0);
 
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
