@@ -452,6 +452,23 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .ing-dots span{margin-left:8px;font-size:12px;letter-spacing:.12em;color:var(--soft);font-variant-numeric:tabular-nums}
 }
 .lc-ph img[src*="maison.jpg"]{object-position:50% 78%}
+
+/* desktop: card below scene so photo stays clear */
+@media (min-width:861px){
+#make .sticky{height:auto!important;min-height:0!important;overflow:visible!important;padding-bottom:72px}
+#make .mk-ph{position:relative!important;inset:auto!important;left:0!important;height:min(82vh,760px);min-height:560px}
+#make .mk-ph img{object-position:65% 50%}
+#make .shade{bottom:auto!important;height:min(82vh,760px);min-height:560px}
+#make .mk-panel{top:50%!important;transform:none!important;top:calc(min(82vh,760px)/2)!important;transform:translateY(-50%)!important}
+#make .mk-card{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;width:auto!important;max-width:1176px;margin:28px max(32px,calc((100vw - 1240px)/2 + 32px)) 0!important;padding:26px 30px!important;display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,1.2fr) minmax(250px,.85fr);grid-template-rows:auto auto auto 1fr;align-items:start;backdrop-filter:none;background:#fbf8f2}
+#make .mk-card>.mono{grid-column:1;grid-row:1}
+#make .mk-card h3{grid-column:1;grid-row:2}
+#make .mk-card .ko{grid-column:1;grid-row:3}
+#make .mk-card .nt{grid-column:1;grid-row:4;margin-bottom:0}
+#make .mk-card .mk-pick{grid-column:2;grid-row:1/5;align-self:center;margin:0 24px;padding:0 24px;display:flex;flex-wrap:nowrap;gap:8px;justify-content:center;border-inline:1px dashed rgba(28,36,51,.15)}
+#make .mk-card .soon2{grid-column:3;grid-row:1/4;align-self:center;margin-top:0}
+#make .mk-card .tiny{grid-column:3;grid-row:4;margin-top:6px}
+}
 </style>
 </head>
 <body data-scene="1">
