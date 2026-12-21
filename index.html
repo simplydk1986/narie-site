@@ -405,6 +405,53 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .lc-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .lc:hover .lc-ph img{transform:scale(1.035)}
 
+
+/* preview: no scroll lock */
+.make{height:auto!important}
+.make .sticky{position:relative!important;height:min(86vh,820px)!important;min-height:600px}
+.mk-meter,.mk-load{display:none!important}
+.mk-steps li{cursor:pointer}
+.mk-steps li:hover{color:var(--ink)}
+.mk-card{opacity:1!important;pointer-events:auto!important}
+.make.end .mk-panel{opacity:1}
+.mk-hint{margin-top:16px;font-size:12px;color:var(--soft);letter-spacing:.02em}
+@media (max-width:860px){
+.make .sticky{height:auto!important;min-height:0;overflow:visible!important}
+.make .mk-ph{position:relative!important;inset:auto!important;left:0!important;height:70svh;min-height:460px}
+.make .shade{bottom:auto!important;height:70svh;min-height:460px}
+.make .mk-card{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;width:auto!important;margin:16px 16px 40px}
+.mk-hint{display:none}
+}
+
+@media (max-width:860px){
+.make .sticky{display:flex!important;flex-direction:column}
+.make .mk-panel{order:-1;position:relative!important;top:auto!important;left:auto!important;right:auto!important;transform:none!important;width:auto!important;margin:0!important;padding:64px 20px 18px!important;background:none!important;border-radius:0!important}
+.make .mk-panel .eyebrow,.make .mk-panel h2,.make .mk-panel .label{display:block!important}
+.make .mk-panel>p:not(.mk-hint){display:block!important}
+.make .shade{display:none!important}
+.make .mk-steps li.on{display:grid!important}
+}
+.mk-hint{margin-top:22px}
+/* v3: indicators */
+.mk-dots,.ing-dots{display:none}
+@media (max-width:860px){
+.pstage .pinfo{display:grid!important}
+.pstage .pi{grid-area:1/1;display:block!important;visibility:hidden}
+.pstage .pi.on{visibility:visible}
+.ings-head p::after{display:block;margin-top:10px;font-weight:500}
+.mk-dots{display:flex;gap:10px;margin:14px 20px 0}
+.mk-dots button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-height:40px;display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--soft)}
+.mk-dots button i{display:block;height:2px;border-radius:2px;background:rgba(31,42,36,.15);overflow:hidden}
+.mk-dots button i::after{content:"";display:block;height:100%;width:0;background:var(--ink)}
+.mk-dots button.on{color:var(--ink)}
+.mk-dots button.on i::after{width:100%;transition:width var(--hold,5.2s) linear}
+.mk-dots button.done i::after{width:100%}
+.ing-dots{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:18px}
+.ing-dots i{width:6px;height:6px;border-radius:50%;background:rgba(31,42,36,.2);transition:all .3s}
+.ing-dots i.on{width:22px;border-radius:3px;background:var(--ink)}
+.ing-dots span{margin-left:8px;font-size:12px;letter-spacing:.12em;color:var(--soft);font-variant-numeric:tabular-nums}
+}
+.lc-ph img[src*="maison.jpg"]{object-position:50% 78%}
 </style>
 </head>
 <body data-scene="1">
@@ -456,10 +503,10 @@ body{word-break:keep-all;overflow-wrap:break-word}
     <div class="frame" aria-hidden="true"></div>
     <div class="arch film" id="film">
      <div class="par" id="arch">
-            <video muted playsinline loop preload="none" data-mood="Pasture dawn" poster="img/land1.jpg" data-hd="https://videos.pexels.com/video-files/32332404/13791847_1920_1080_60fps.mp4" data-sd="https://videos.pexels.com/video-files/32332404/13791846_1280_720_60fps.mp4"></video>
-      <video muted playsinline loop preload="none" data-mood="Alpine wind" poster="img/land2.jpg" data-hd="https://videos.pexels.com/video-files/4763824/4763824-hd_1920_1080_24fps.mp4" data-sd="https://videos.pexels.com/video-files/4763824/4763824-hd_1280_720_24fps.mp4"></video>
-      <video muted playsinline loop preload="none" data-mood="Rising mist" poster="img/land3.jpg" data-hd="https://videos.pexels.com/video-files/2711140/2711140-hd_1920_1080_24fps.mp4" data-sd="https://videos.pexels.com/video-files/2711140/2711140-hd_1280_720_24fps.mp4"></video>
-      <video muted playsinline loop preload="none" data-mood="Golden hour" poster="img/land4.jpg" data-hd="https://videos.pexels.com/video-files/9488583/9488583-hd_1920_1080_24fps.mp4" data-sd="https://videos.pexels.com/video-files/9488583/9488583-hd_1280_720_24fps.mp4"></video>
+            <video muted playsinline loop preload="none" data-mood="Pasture dawn" poster="/img/land1.jpg" data-hd="https://videos.pexels.com/video-files/32332404/13791847_1920_1080_60fps.mp4" data-sd="https://videos.pexels.com/video-files/32332404/13791846_1280_720_60fps.mp4"></video>
+      <video muted playsinline loop preload="none" data-mood="Alpine wind" poster="/img/land2.jpg" data-hd="https://videos.pexels.com/video-files/4763824/4763824-hd_1920_1080_24fps.mp4" data-sd="https://videos.pexels.com/video-files/4763824/4763824-hd_1280_720_24fps.mp4"></video>
+      <video muted playsinline loop preload="none" data-mood="Rising mist" poster="/img/land3.jpg" data-hd="https://videos.pexels.com/video-files/2711140/2711140-hd_1920_1080_24fps.mp4" data-sd="https://videos.pexels.com/video-files/2711140/2711140-hd_1280_720_24fps.mp4"></video>
+      <video muted playsinline loop preload="none" data-mood="Golden hour" poster="/img/land4.jpg" data-hd="https://videos.pexels.com/video-files/9488583/9488583-hd_1920_1080_24fps.mp4" data-sd="https://videos.pexels.com/video-files/9488583/9488583-hd_1280_720_24fps.mp4"></video>
      </div>
      <p class="mood"><span class="mono" id="moodNo">Scene 01</span><span class="it" id="moodTx">Morning mist</span></p>
     </div>
@@ -492,18 +539,19 @@ body{word-break:keep-all;overflow-wrap:break-word}
 
  <div class="make" id="make">
   <div class="sticky">
-   <div class="mk-ph" id="mkPh" role="img" aria-label="손바닥 위의 작은 틴, 뚜껑을 여는 손끝, 고체 향의 질감, 귀 뒤에 향을 바르는 순간으로 이어지는 네 장면 (출시 전 이미지 시안)"><img src="img/ft1.jpg" alt="" class="on"><img src="img/ft2.jpg" alt="" loading="lazy"><img src="img/ft3.jpg" alt="" loading="lazy"><img src="img/ft4.jpg" alt="" loading="lazy"></div>
+   <div class="mk-ph" id="mkPh" role="img" aria-label="손바닥 위의 작은 틴, 뚜껑을 여는 손끝, 고체 향의 질감, 귀 뒤에 향을 바르는 순간으로 이어지는 네 장면 (출시 전 이미지 시안)"><img src="/img/ft1.jpg" alt="" class="on"><img src="/img/ft2.jpg" alt="" loading="lazy"><img src="/img/ft3.jpg" alt="" loading="lazy"><img src="/img/ft4.jpg" alt="" loading="lazy"></div>
    <div class="shade"></div>
    <div class="mk-panel">
     <span class="mono label">The first touch</span>
     <h2 class="kh">틴을 여는 순간</h2>
-    <p>스크롤을 천천히 내려 보세요. 처음 틴을 열어 보는 순간을 그대로 옮겼습니다.</p>
+    <p>처음 틴을 열어 보는 순간을 네 장면에 옮겼습니다.</p>
     <ol class="mk-steps" id="mkSteps">
      <li><b>i</b><span>손바닥만 한 틴<small>지름 56mm, 주머니에 들어가는 리필 틴</small></span></li>
      <li><b>ii</b><span>뚜껑을 들어 올리면<small>소리 없이, 부드럽게 열립니다</small></span></li>
      <li><b>iii</b><span>크림 같은 고체 향<small>알코올 없이 왁스와 오일에 담아, 체온에 천천히 녹습니다</small></span></li>
      <li><b>iv</b><span>손끝으로 한 번<small>가볍게 쓸어 담아 손목 안쪽, 귀 뒤에 펴 바릅니다</small></span></li>
     </ol>
+    <p class="mk-hint">장면이 차례로 바뀝니다 · 단계를 눌러 바로 볼 수 있어요</p>
    </div>
    <div class="mk-card" id="mkCard" aria-live="polite">
     <span class="mono" id="mkNo" style="color:var(--coral-ink)">P·01 · Paysage</span>
@@ -570,10 +618,10 @@ body{word-break:keep-all;overflow-wrap:break-word}
     <p class="body rv">주머니에 들어가는 작은 금속 틴에 담은 고체 향수. 다 쓰면 리필로 다시 채워, 오래 곁에 둘 수 있도록 준비하고 있습니다.</p>
    </div>
    <div class="tins">
-    <div class="tin-card rv"><figure class="tin-ph"><img src="img/tin1.jpg" alt="Narié P·01 Pasture Dawn 건초 골드 고체 향수 틴 (출시 전 이미지 시안)" width="800" height="800" loading="lazy"></figure><h3>Pasture Dawn</h3><p class="ko">새벽 초원 · 고체 향수</p><p class="mono">Hay · Musk · Wood</p></div>
-    <div class="tin-card rv"><figure class="tin-ph"><img src="img/tin2.jpg" alt="Narié P·02 Southern Alps 실버그레이 고체 향수 틴 (출시 전 이미지 시안)" width="800" height="800" loading="lazy"></figure><h3>Southern Alps</h3><p class="ko">설산의 바람 · 고체 향수</p><p class="mono">Herbs · Cedar · Mineral</p></div>
-    <div class="tin-card rv"><figure class="tin-ph"><img src="img/tin3.jpg" alt="Narié P·03 Lake Wakatipu 세이지 고체 향수 틴 (출시 전 이미지 시안)" width="800" height="800" loading="lazy"></figure><h3>Lake Wakatipu</h3><p class="ko">호수와 숲 · 고체 향수</p><p class="mono">Fern · Leaf · Moss</p></div>
-    <div class="tin-card rv"><figure class="tin-ph"><img src="img/tin4.jpg" alt="Narié P·04 Wildflower 살구 샌드 고체 향수 틴 (출시 전 이미지 시안)" width="800" height="800" loading="lazy"></figure><h3>Wildflower</h3><p class="ko">들꽃 언덕 · 고체 향수</p><p class="mono">Honey · Flower · Citrus</p></div>
+    <div class="tin-card rv"><figure class="tin-ph"><img src="/img/tin1.jpg" alt="Narié P·01 Pasture Dawn 건초 골드 고체 향수 틴 (출시 전 이미지 시안)" width="800" height="800" loading="lazy"></figure><h3>Pasture Dawn</h3><p class="ko">새벽 초원 · 고체 향수</p><p class="mono">Hay · Musk · Wood</p></div>
+    <div class="tin-card rv"><figure class="tin-ph"><img src="/img/tin2.jpg" alt="Narié P·02 Southern Alps 실버그레이 고체 향수 틴 (출시 전 이미지 시안)" width="800" height="800" loading="lazy"></figure><h3>Southern Alps</h3><p class="ko">설산의 바람 · 고체 향수</p><p class="mono">Herbs · Cedar · Mineral</p></div>
+    <div class="tin-card rv"><figure class="tin-ph"><img src="/img/tin3.jpg" alt="Narié P·03 Lake Wakatipu 세이지 고체 향수 틴 (출시 전 이미지 시안)" width="800" height="800" loading="lazy"></figure><h3>Lake Wakatipu</h3><p class="ko">호수와 숲 · 고체 향수</p><p class="mono">Fern · Leaf · Moss</p></div>
+    <div class="tin-card rv"><figure class="tin-ph"><img src="/img/tin4.jpg" alt="Narié P·04 Wildflower 살구 샌드 고체 향수 틴 (출시 전 이미지 시안)" width="800" height="800" loading="lazy"></figure><h3>Wildflower</h3><p class="ko">들꽃 언덕 · 고체 향수</p><p class="mono">Honey · Flower · Citrus</p></div>
    </div>
   </div>
  </section>
@@ -586,7 +634,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
     <h2 class="kh">뿌리지 않고,<br>손끝으로 남기는 향</h2>
     <p class="body">가까이 다가온 사람만 알아챌 만큼. 고체 향은 체온에 천천히 녹으며 은은하게 퍼집니다.</p>
    </div>
-   <figure class="rit-ph rv"><video class="rit-v" muted playsinline loop autoplay preload="metadata" poster="img/scent.jpg" aria-label="한 여성이 지나가자 스쳐 간 사람들이 그 향에 돌아보는 장면 (출시 전 영상 시안)"><source src="img/scent.mp4" type="video/mp4"></video></figure>
+   <figure class="rit-ph rv"><video class="rit-v" muted playsinline loop autoplay preload="metadata" poster="/img/scent.jpg" aria-label="한 여성이 지나가자 스쳐 간 사람들이 그 향에 돌아보는 장면 (출시 전 영상 시안)"><source src="/img/scent.mp4" type="video/mp4"></video></figure>
    </div>
    <div class="steps">
     <div class="rv"><span class="rn">i</span><b>열기</b><p>틴을 열고 손끝으로 향을 가볍게 한 번 쓸어 담습니다.</p></div>
@@ -604,7 +652,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
     <p class="body">네 개의 풍경, P·01부터 P·04까지를 세 가지 방식으로 담습니다. 몸에 지니는 고체 향수, 공간에 머무는 디퓨저, 그리고 오래 곁에 두는 시그니처 에디션.</p>
    </div>
    <div class="lc-grid">
-<article class="lc rv"><figure class="lc-ph"><img src="img/carnet.jpg" alt="Narié Carnet de Paysage — 향별 색 미니 틴 네 개 (출시 전 이미지 가안)" loading="lazy"></figure><span class="mono lc-no">I</span><h3>Paysage</h3><p class="lc-kind"><i>Parfum Solide</i> · 고체 향수</p><ul><li><b>Parfum Solide</b><span>12g · 리필형 틴</span></li><li><b>Recharge</b><span>12g · 리필 팬</span></li><li><b>Carnet de Paysage</b><span>4 × 3g · 처음 만나는 네 풍경</span></li></ul><span class="mono lc-when">Early 2028</span></article><article class="lc rv"><figure class="lc-ph"><img src="img/maison.jpg" alt="Narié Maison 디퓨저와 향 돌 (출시 전 이미지 가안)" loading="lazy"></figure><span class="mono lc-no">II</span><h3>Maison</h3><p class="lc-kind"><i>Diffuseur &amp; Pierre</i> · 공간의 향</p><ul><li><b>Diffuseur</b><span>200ml · 유리 용기와 리드</span></li><li><b>Recharge</b><span>200ml · 리필</span></li><li><b>Pierre Parfumée</b><span>향을 머금은 세라믹 돌</span></li></ul><span class="mono lc-when">Late 2028</span></article><article class="lc rv"><figure class="lc-ph"><img src="img/compact.jpg" alt="Narié Édition Compact Laiton 황동 콤팩트, 번호 각인 (출시 전 이미지 가안)" loading="lazy"></figure><span class="mono lc-no">III</span><h3>Édition</h3><p class="lc-kind"><i>Signature</i> · 시그니처</p><ul><li class="sig"><b>Compact Laiton</b><span>번호를 새긴 황동 콤팩트 · 평생 리필</span></li><li><b>Coffret Paysage</b><span>고체 향수 + 디퓨저 선물 상자</span></li></ul><span class="mono lc-when">Limited · Holiday 2028</span></article>
+<article class="lc rv"><figure class="lc-ph"><img src="/img/carnet.jpg" alt="Narié Carnet de Paysage — 향별 색 미니 틴 네 개 (출시 전 이미지 가안)" loading="lazy"></figure><span class="mono lc-no">I</span><h3>Paysage</h3><p class="lc-kind"><i>Parfum Solide</i> · 고체 향수</p><ul><li><b>Parfum Solide</b><span>12g · 리필형 틴</span></li><li><b>Recharge</b><span>12g · 리필 팬</span></li><li><b>Carnet de Paysage</b><span>4 × 3g · 처음 만나는 네 풍경</span></li></ul><span class="mono lc-when">Early 2028</span></article><article class="lc rv"><figure class="lc-ph"><img src="/img/maison.jpg" alt="Narié Maison 디퓨저와 향 돌 (출시 전 이미지 가안)" loading="lazy"></figure><span class="mono lc-no">II</span><h3>Maison</h3><p class="lc-kind"><i>Diffuseur &amp; Pierre</i> · 공간의 향</p><ul><li><b>Diffuseur</b><span>200ml · 유리 용기와 리드</span></li><li><b>Recharge</b><span>200ml · 리필</span></li><li><b>Pierre Parfumée</b><span>향을 머금은 세라믹 돌</span></li></ul><span class="mono lc-when">Late 2028</span></article><article class="lc rv"><figure class="lc-ph"><img src="/img/compact.jpg" alt="Narié Édition Compact Laiton 황동 콤팩트, 번호 각인 (출시 전 이미지 가안)" loading="lazy"></figure><span class="mono lc-no">III</span><h3>Édition</h3><p class="lc-kind"><i>Signature</i> · 시그니처</p><ul><li class="sig"><b>Compact Laiton</b><span>번호를 새긴 황동 콤팩트 · 평생 리필</span></li><li><b>Coffret Paysage</b><span>고체 향수 + 디퓨저 선물 상자</span></li></ul><span class="mono lc-when">Limited · Holiday 2028</span></article>
    </div>
    <p class="mono lc-fine">출시 준비 중인 계획입니다. 디퓨저·향 돌은 생활화학제품 안전기준 확인 후 출시합니다.</p>
   </div>
@@ -701,24 +749,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
  var SC=[{name:'Pasture Dawn',ko:'새벽 초원',notes:'Hay · White Musk · Soft Wood'},{name:'Southern Alps',ko:'설산의 바람',notes:'Cool Herbs · Cedarwood · Mineral'},{name:'Lake Wakatipu',ko:'호수와 숲',notes:'Fern · Green Leaf · Moss'},{name:'Wildflower',ko:'들꽃 언덕',notes:'Mānuka Honey · Wildflower · Citrus'}];
  var $=function(id){return document.getElementById(id)},card=$('mkCard'),ims=[].slice.call(document.querySelectorAll('#mkPh img'));
  var steps=[].slice.call(document.querySelectorAll('#mkSteps li')),pk=[].slice.call(document.querySelectorAll('#mkPick button'));
- var WIN=[0,.24,.45,.64,1.01],P=0,Pd=0,red=matchMedia('(prefers-reduced-motion: reduce)').matches;
- function clamp(x){return Math.max(0,Math.min(1,x))}
- function setScent(i){pk.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});var s=SC[i];
-  $('mkNo').textContent='P·0'+(i+1)+' · Paysage';$('mkName').textContent=s.name;$('mkKo').textContent=s.ko+' · 고체 향수';$('mkNotes').textContent=s.notes;
-}
- pk.forEach(function(b){b.addEventListener('click',function(){setScent(+b.dataset.i)})});
- [].slice.call(document.querySelectorAll('#scenes button')).forEach(function(b){b.addEventListener('click',function(){setScent(+b.dataset.i)})});
- setScent(window.__nzScene||0);
  var ld=$('mkLoad');if(ld)ld.style.display='none';
- function progress(){var r=make.getBoundingClientRect(),span=r.height-innerHeight;return clamp(-r.top/Math.max(1,span))}
- function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
- function loop(){P=progress();Pd+=(P-Pd)*.14;if(Math.abs(P-Pd)<.0004)Pd=P;
-  var end=Pd>.94,k=-1;for(var i=0;i<4;i++)if(Pd>=WIN[i]&&Pd<WIN[i+1])k=i;
-  var ci=k<0?3:k,lp=k<0?1:clamp((Pd-WIN[k])/(WIN[k+1]-WIN[k]));
-  ims.forEach(function(im,j){im.classList.toggle('on',j===ci);if(j===ci&&!red)im.style.transform='scale('+(1.08-lp*.06).toFixed(4)+') translate3d(0,'+((lp-.5)*-1.2).toFixed(2)+'%,0)'});steps.forEach(function(li,i){li.classList.toggle('on',i===k)});
-  $('mkMeter').style.width=(Pd*100).toFixed(1)+'%';card.classList.toggle('on',end);
-  requestAnimationFrame(loop)}
- requestAnimationFrame(loop);
 })();
 </script>
 <script>
@@ -727,6 +758,45 @@ body{word-break:keep-all;overflow-wrap:break-word}
  btn.addEventListener('click',function(){set(nav.hidden)});
  nav.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!nav.hidden){set(false);btn.focus()}});
+})();
+</script>
+<script>
+/* simple scenes: auto crossfade, tap steps, swipe — no scroll lock */
+(function(){var mk=document.querySelector('.make');if(!mk)return;
+ var ims=[].slice.call(mk.querySelectorAll('.mk-ph img')),st=[].slice.call(mk.querySelectorAll('.mk-steps li')),card=document.getElementById('mkCard');
+ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,k=-1,t=null,vis=false,HOLD=5200;
+ if(card)card.classList.add('on');
+ function go(i){k=i;ims.forEach(function(im,j){var on=j===i;im.classList.toggle('on',on);if(on&&!RM){im.style.transition='none';im.style.transform='scale(1.07)';void im.offsetWidth;im.style.transition='opacity 1.2s ease,transform 6.5s ease-out';im.style.transform='scale(1)'}});
+  st.forEach(function(li,j){li.classList.toggle('on',j===i);li.setAttribute('aria-current',j===i?'step':'false')});
+  var no=document.getElementById('mkNo'),bar=document.getElementById('mkBar');if(no&&bar){no.textContent='0'+(i+1);bar.style.width=((i+1)*25)+'%'}
+  clearTimeout(t);if(vis&&!RM)t=setTimeout(function(){go((k+1)%ims.length)},HOLD)}
+ st.forEach(function(li,i){li.tabIndex=0;li.setAttribute('role','button');li.addEventListener('click',function(){go(i)});li.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go(i)}})});
+ var ph=mk.querySelector('.mk-ph'),x0=null;
+ ph.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+ ph.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go((k+(dx<0?1:ims.length-1))%ims.length);x0=null});
+ new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&k<0)go(0);else if(vis)go(k);else clearTimeout(t)},{threshold:.35}).observe(mk);
+ go(0);
+})();
+</script>
+<script>
+/* v3: mobile indicators + swipe */
+(function(){
+ var mk=document.querySelector('.make'),ph=mk&&mk.querySelector('.mk-ph'),st=mk?[].slice.call(mk.querySelectorAll('.mk-steps li')):[];
+ if(ph&&st.length){var d=document.createElement('div');d.className='mk-dots';d.setAttribute('aria-label','장면 선택');
+  st.forEach(function(li,i){var b=document.createElement('button');b.type='button';b.innerHTML='0'+(i+1)+'<i></i>';b.setAttribute('aria-label',(i+1)+'번째 장면');b.addEventListener('click',function(){li.click()});d.appendChild(b)});
+  ph.insertAdjacentElement('afterend',d);var bs=[].slice.call(d.children);
+  function sync(){var k=st.findIndex(function(li){return li.classList.contains('on')});bs.forEach(function(b,i){b.classList.remove('on');b.classList.toggle('done',i<k)});if(k>=0){void bs[k].offsetWidth;bs[k].classList.add('on')}}
+  new MutationObserver(sync).observe(mk.querySelector('.mk-steps'),{subtree:true,attributes:true,attributeFilter:['class']});sync()}
+ var tr=document.getElementById('ingTrack');
+ if(tr){var cards=[].slice.call(tr.children),g=document.createElement('div');g.className='ing-dots';g.setAttribute('aria-hidden','true');
+  cards.forEach(function(){g.appendChild(document.createElement('i'))});var n=document.createElement('span');g.appendChild(n);tr.insertAdjacentElement('afterend',g);
+  var dots=[].slice.call(g.querySelectorAll('i'));
+  function upd(){var w=cards[0].getBoundingClientRect().width+14,k=Math.round(tr.scrollLeft/w);k=Math.max(0,Math.min(cards.length-1,k));dots.forEach(function(x,i){x.classList.toggle('on',i===k)});n.textContent=String(k+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0')}
+  tr.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()}
+ var ps=document.getElementById('products');
+ if(ps){var x0=null,pd=[].slice.call(ps.querySelectorAll('.pdot'));
+  ps.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  ps.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<50)return;var k=pd.findIndex(function(b){return b.classList.contains('on')});pd[(k+(dx<0?1:pd.length-1))%pd.length].click()})}
 })();
 </script>
 </body>
